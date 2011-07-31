@@ -11,9 +11,9 @@ This is a recommended upgrade for anyone still using JDOM 1.1. This release incl
 
 JDOM 2.0 adds support for Java 5 with features like generics.
 
-[Read what's coming in 2.0](JDOM-2.0).
+[Read what's coming in 2.0][JDOM 2.0].
 
 
 ### For More Information
 
-See the main site [jdom.org](http://jdom.org).
+See the main site <http://jdom.org>.
