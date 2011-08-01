@@ -1,4 +1,4 @@
-This page describes the effort toward a JDOM 2.0.  The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics.  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.
+This page describes the effort toward a JDOM 2.0.  The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics.  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.  Yes there's downsides ((<http://markmail.org/message/avsyrgfii7z3u6m5>) but it's probably worth it.
 
 How much backward compatibility will we break?  Only what's necessary.  We may maintain source code compatibility so all a programmer will need to do is update their package imports and recompile their project.  But if we decide as a group that some changes are so advantageous they're worth requiring code edits, we'll do it.
 
@@ -15,6 +15,11 @@ Concurrent Modification)
 * Switch out CVS_ID to probably an annotation
 * Look at XPath 2.0 support
 * Look at StAX support, such as a StAXOutputter
+* Michael Kay's suggestion for XPath 2.0 <http://markmail.org/message/hvrthg7r647sldrb>
+* Remove code that checks for JAXP version <http://markmail.org/message/q3sjsvnk3igf5cip>
+* Checks adds before an error occurs <http://markmail.org/message/q3sjsvnk3igf5cip>
+* Reduce compiler warnings for Java 5 features <http://markmail.org/message/332lmgoiyjpbqfnm>
+* Generic return types <http://markmail.org/message/332lmgoiyjpbqfnm>
 
 People who have volunteered to be heavily involved in the project:
 
