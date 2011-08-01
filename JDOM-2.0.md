@@ -20,6 +20,7 @@ Concurrent Modification)
 * Checks adds before an error occurs <http://markmail.org/message/q3sjsvnk3igf5cip>
 * Reduce compiler warnings for Java 5 features <http://markmail.org/message/332lmgoiyjpbqfnm>
 * Generic return types <http://markmail.org/message/332lmgoiyjpbqfnm>
+* A builder and outputter for JDOM 1.x classes, for people who need to convert
 
 People who have volunteered to be heavily involved in the project:
 
