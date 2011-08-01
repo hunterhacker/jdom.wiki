@@ -19,7 +19,7 @@ Concurrent Modification)
 People who have volunteered to be heavily involved in the project:
 
 * Jason Hunter (project owner)
-* Rolf Lear
+* Rolf Lear (See <http://markmail.org/message/e2ljuk56mz337fqj> for what he's done before on this subject)
 * Brad Huffman
 * (Mail the list if you want to be added here)
 
