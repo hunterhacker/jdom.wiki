@@ -31,8 +31,8 @@ People who have volunteered to be heavily involved in the project:
 
 Initial steps:
 
-0. Migrate the code from CVS to GitHub (keeping all the history).
-0. Create a branch for 2.0
+0. Migrate the code from CVS to GitHub (keeping all the history).  DONE - see [SOURCE](../tree/)
+0. Create a branch for 2.0  DONE - see [Source Branches and JDOM2](Source-Branches-and-JDOM2)
 0. Do the basic package renames.
 0. Fix the test case that's currently failing (test_TCM__void_setExpandEntities_boolean)
 0. Upgrade the JUnit libraries and tests.
