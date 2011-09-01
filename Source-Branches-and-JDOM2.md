@@ -30,32 +30,31 @@ Now, what we really want to do for JDOM-1.1.2 is to work on what is currently ca
 
 We need to conver the jdom-1.1.1 branch in to a jdom-1.1.1 tag (which should actually be at the previous commit because one small commit was made to JDOM *after* the 1.1.1 release was built), and create a new 1.1.2 branch (which will culminate in the 1.1.2 tag.
 
-Because this process may repeate (i.e. there may be a JDOM-1.1.3) it makes sense to not call the branch 1.1.2, but to just call it jdom-1.x, which will have as many 1.x tags as needed.
+Because this process may repeat (i.e. there may be a JDOM-1.1.3) it makes sense to not call the branch 1.1.2, but to just call it jdom-1.x, which will have as many 1.x tags as needed.
 
 So, procdure is:
 
-# delete current 1.1.1 branch.
-# create new branch jdom-1.x where jdom-1.1.1 used to be.
-# create tag jdom-1.1.1 one version earlier than where the tag used to be.
+1. delete current 1.1.1 branch.
+2. create new branch jdom-1.x where jdom-1.1.1 used to be.
+3. create tag jdom-1.1.1 one version earlier than where the tag used to be.
 
 Here are the steps:
-```
-# remove current jdom-1.1.1 branch - push 'nothing' in to jdom-1.1.1 branch
-git push origin :jdom-1.1.1
 
-# create tag on previous version
-git tag -m "This is JDOM-1.1.1" jdom-1.1.1 4d5288443be604cb4d26
-git push --tags
+     # remove current jdom-1.1.1 branch - push 'nothing' in to jdom-1.1.1 branch
+     git push origin :jdom-1.1.1
+  
+     # create tag on previous version
+     git tag -m "This is JDOM-1.1.1" jdom-1.1.1 4d5288443be604cb4d26
+     git push --tags
+  
+     # create new jdom-1.x branch where jdom-1.1.1 used to be
+     git checkout -b jdom-1.x ea30b1e2b614f4b7d49d
+     git push origin jdom-1.x
 
-# create new jdom-1.x branch where jdom-1.1.1 used to be
-git checkout -b jdom-1.x ea30b1e2b614f4b7d49d
-git push origin jdom-1.x
-
-# Create a simple Readme file.
-vi README.txt
-git add README.txt
-git status
-git commit -m "Initial commit of simple README file on jdom-1.x branch" -v
-git push
+     # Create a simple Readme file.
+     vi README.txt
+     git add README.txt
+     git status
+     git commit -m "Initial commit of simple README file on jdom-1.x branch" -v
+     git push
  
-```
