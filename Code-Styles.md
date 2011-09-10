@@ -8,13 +8,14 @@ This has made the commit diff's hard to read, etc. (see for example https://gith
 
 The vast majority of JDOM is simple LF, and it makes sense to keep it that way. In commit https://github.com/hunterhacker/jdom/commit/8f8e6648765894fc0c2c7ed3c6c83ab24722ad23 I have repaired the mess of linefeeds I made.
 
+```
    TO PREVENT THIS HAPPENING AGAIN (at least from eclipse)
    Change your preferences in Eclipse: Window -> Preferences
    Choose the page: General->Workspace
    Set (at the bottom)
    Text File Encoding ->  "Other" US-ASCII
    New Textfile Line Delimiter -> "Other" Unix
-
+```
 
 Other observations:
 
