@@ -4,9 +4,9 @@ Right, the current issue is that I have been writing code in eclipse, in Windows
 
 Additionally, all new files have been created with CRLF terminators.
 
-This has made the commit diff's hard to read, etc. It is poor practice to change terminators.
+This has made the commit diff's hard to read, etc. (see for example https://github.com/hunterhacker/jdom/commit/8b5af879d2bdc4f7ac8d86caa8881d82bffc453f ). It is poor practice to change terminators.
 
-The vast majority of JDOM is simple LF, and it makes sense to keep it that way.
+The vast majority of JDOM is simple LF, and it makes sense to keep it that way. In commit https://github.com/hunterhacker/jdom/commit/8f8e6648765894fc0c2c7ed3c6c83ab24722ad23 I have repaired the mess of linefeeds I made.
 
 Other observations:
 
