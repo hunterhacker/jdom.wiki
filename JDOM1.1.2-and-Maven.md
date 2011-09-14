@@ -19,5 +19,10 @@ The objective is to make the JDOM 1.1.2 jar available on maven-central so that o
 
 # Considerations
 
-* One option is to do the whole process 'manually', like this 'unofficial' jdom jar in maven-central http://search.maven.org/#browse|100982423   - in fact, the 'owner' of this should be contacted... how to find that out?
+* One option is to do the whole process 'manually'
 * The procedure established for setting up 1.1.2 Maven publishing will likely establish the 'pattern' for JDOM2 publising as well, so it should take in to consideration the fact that when JDOM2 finally gets published in maven-central, there will be users who want to remain on the 1.1.x series of maven releases, and other users who will pull from the 2.x releases.
+
+# Investigations
+
+* What is http://search.maven.org/#browse|718051244
+* What is http://search.maven.org/#browse|100982423
