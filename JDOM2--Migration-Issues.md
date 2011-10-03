@@ -10,7 +10,7 @@ Potential issues? Are these issues? What do you think?
 * org.jdom2.transform.JDOMSource has: public final static String JDOM_FEATURE = "http://org.jdom2.transform.JDOMSource/feature";
 * org.jdom2.xpath.XPath has:    private final static String  XPATH_CLASS_PROPERTY = "org.jdom2.xpath.class";
 
-
+XPath API does not have a 'factory-type' interface. This makes it impossible to use two different XPath engines concurrently in the same JVM. The API needs to be re-visited.
 
 The following issues have come up as part of the JUnit coverage expansion.
 
@@ -18,7 +18,7 @@ The following issues have come up as part of the JUnit coverage expansion.
 
 * Issue #18 - Filter interface should include and() or() and negate().
 
-# Decided, but not implmented migraton issues
+# Decided, but not implemented migraton issues
 
 
 # Fully complete issues.
