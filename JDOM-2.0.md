@@ -36,7 +36,7 @@ Initial steps:
 0. Do the basic package renames. DONE - code is 'rebased' to org.jdom2 and the AllTests junit suite runs. See [Commit](../commit/2ce8a11adc66d0195143ec253af4664e73f94101)
 0. Fix the test case that's currently failing (test_TCM__void_setExpandEntities_boolean) DONE - this was pobably not broken. Probably because I used JUnit 4 when I reported the failure.
 0. Upgrade the JUnit libraries and tests - DONE All tests using JUnit4 structures now.
-0. Use [Emma](http://emma.sourceforge.net/) to build up the JUnit test cases to get much better coverage of the junit tests on JDOM (currently have only got 40% coverage of the org.junit code from the JUnit test cases....). Fix any issues that arise in untested code. IN PROGRESS - Using [Cobertura](http://cobertura.sourceforge.net/) instead of Emma
-0. Modify the core code and the test harness together to implement the changes - document what changes are made so that we can get a list of [rules for migration from JDOM 1 to JDOM 2](./JDOM2--Migration-Issues).
+0. Use [Emma](http://emma.sourceforge.net/) to build up the JUnit test cases to get much better coverage of the junit tests on JDOM (currently have only got 40% coverage of the org.junit code from the JUnit test cases....). Fix any issues that arise in untested code. DONE - Using [Cobertura](http://cobertura.sourceforge.net/) instead of Emma
+0. Modify the core code and the test harness together to implement the changes - document what changes are made so that we can get a list of [rules for migration from JDOM 1 to JDOM 2](./JDOM2--Migration-Issues).  IN PROGRESS
 0. Confirm any deviations from 'compatibility' with the jdom-interest list to ensure that all changes are reasonable.
 0. Complete the migration, ensure all JavaDoc is complete. All Tests are run, and code test coverage is 'complete'.
