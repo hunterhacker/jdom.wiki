@@ -1,3 +1,9 @@
+Apart from the details described below, it is important not to forget that JDOM2 has arrived with a completely different package name: - all JDOM2 classes are in the `org.jdom2.*` package hierarchy.
+
+This change is guaranteed to break all compatibility with JDOM1. The decision was made to do it this way so that changes to the API are possible, and it will require that JDOM users will need to re-visit their code to change the import statements (at least), and that it is possible to simultaneously run both JDOM and JDOM2 in the same Java VM if necessary.
+
+In addition to this obvious change, there are a lot of other changes.
+
 # Generics
 
 'Generics' has been applied to all levels of JDOM, in too many places to list them all, but of significance are:
@@ -57,19 +63,25 @@ The following major features have been added or updated
 
 ## XPath
 
-The XPath library has been substantially revamped, although the changes are internal. The API is currently unchanged, though it will be changing in the near future to make the factory-type methods work correctly.
+The XPath library has been substantially revamped behind-the-scenes. The API is currently unchanged, though it will be changing in the near future to make the factory-type methods work correctly.
 
-The new implementation of XPath still uses (by default) Jaxen in the back-end, but it no longer uses the 'interface layer' embedde din the Jaxen library, but implements a replacement interface layer in JDOM. The new interface layer allows for the build process to be simpler (removes the circular compile dependency). Additionally, the current JDOM layer in JAXEN only supports `org.jdom.*` classes, not `org.jdom2.*`.
+The new implementation of XPath still uses (by default) Jaxen in the back-end, but it no longer uses the 'interface layer' embedded in the Jaxen library, but implements a replacement interface layer in JDOM. The new interface layer allows for the build process to be simpler (removes the circular compile dependency). Additionally, the current JDOM layer in JAXEN only supports `org.jdom.*` classes, not `org.jdom2.*`.
 
 ## StAX XML Library
 
-The StAX library has been available since almost 2003, and in 2008 it was formally introduced in to the Java6 release. The library is independently available for Java5 though.
+The StAX library has been available since almost 2003, and in 2006 it was formally introduced in to the Java6 release. The library is independently available for Java5 though.
 
-JDOM2 introduces anput and output handlers for the StAX API, allowing JDOM documents to be built from StAX XMLStreamReader and XMLEventReader instances, and allowing JDOM to be directly output to StAX XMLStreamWriter and XMLEventWriter instances.
+JDOM2 introduces input and output handlers for the StAX API, allowing JDOM documents to be built from StAX XMLStreamReader and XMLEventReader instances, and allowing JDOM to be directly output to StAX XMLStreamWriter and XMLEventWriter instances.
 
 In the 'spirit' of StAX, JDOM allows for the streams to be processed in 'fragmets', in such a way that you can parse JDOM fragments from the StAX readers whatever their source, and JDOM can be written in fragments to StAX writers.
 
 ## Core
+
+In addition to the major extensions and features above, the following notable changes have been made too:
+
+* There were a number of places in JDOM where reflection and introspection was used to determine what features were available. This sort of logic was required to support Java 1.2 while still also making certain Java 1.4 functionality possible. These places have been stripped and replaced with cleaner direct access to code functionality, which now effectively precludes support for previous versions of Java, but that's what JDOM2 is all about.
+* All JDOM class instances that have core Java API interfaces (List, Iterator, ListIterator, etc.) now behave in the exact same way as those core API implementations. JDOM classes throw NullPointerException, ConcurrentModificationsException, ClassCastException, NoSuchElementException, IllegalStateException, etc. in the same circumstances that the core API implementations would. This provides a measure of consistency and predictability.
+* The core JDOM Lists and Iterators have been streamlined and profiled to make them more efficient.
 
 ### Content Namespace Scope
 
