@@ -49,6 +49,7 @@ Other methods impacted by this type of change are:
 
 * getParent() - for Text, CDATA, Attribute content these always return Element
 * clone() - always return the core type (Element.clone() returns Element).
+* on Document and Element classes, the addContent() and related methods return the type of the Parent: e.g. 'Element.addContent()' returns Element.
 
 # Functionality Additions/Enhancements
 
