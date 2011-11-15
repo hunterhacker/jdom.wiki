@@ -1,6 +1,7 @@
 # Generics
 
 'Generics' has been applied to all levels of JDOM, in too many places to list them all, but of significance are:
+
 * Element (and where applicable, Document) Content, Namespace and Attribute collection manipulation
 * XPath expressions
 * XSL Transform interfaces
@@ -45,6 +46,7 @@ For example, JDOM has always had the `public Content detach();` method on the Co
 ```
 
 Other methods impacted by this type of change are:
+
 * getParent() - for Text, CDATA, Attribute content these always return Element
 * clone() - always return the core type (Element.clone() returns Element).
 
