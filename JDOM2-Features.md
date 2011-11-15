@@ -71,6 +71,13 @@ In the 'spirit' of StAX, JDOM allows for the streams to be processed in 'fragmet
 
 ## Core
 
+### Content Namespace Scope
+
+Namespaces create a fair amount of confusion, and a number of different mechanisms exist to locate and process Namespace data. These mechanisms can now be replaced by just two 'standard' mechanisms:
+
+* Content class now has three new methods `List<Namespace> getNamespacesInScope()`, `List<Namespace> getNamespacesInherited()`, and `List<Namespace> getNamespacesIntroduced()`. These detail those Namespaces which are in scope for the Content, which of the in-scope Namespaces are inherited from the Parent scope, and which are introduced by the content. These three methods are 'dynamic', calculating the values as the method is called. This means that it can be slow to call this method often.
+* New class NamespaceStack has been introduced which allows for the JDOM content to be processed in a batch. This is more efficient than the getNamespacesInScope() method calls, but it needs to be maintained as the document is traversed. There are two methods used for maintaining the namespaceStack - push(Element) and pop(). The actual namespaces in scope can then be queried using the iterator() method, as well as the addedForward() and addedReverse() methods.
+
 ### Extended Filter
 
 Filter instances keep their _match()_ method, but are extended to have the _filter()_ method which returns the input value in the same generic type as the Filter.
