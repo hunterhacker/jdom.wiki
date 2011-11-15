@@ -1,3 +1,5 @@
+# JDOM2 Features and Migration
+
 Apart from the details described below, it is important not to forget that JDOM2 has arrived with a completely different package name: - all JDOM2 classes are in the `org.jdom2.*` package hierarchy.
 
 This change is guaranteed to break all compatibility with JDOM1. The decision was made to do it this way so that changes to the API are possible, and it will require that JDOM users will need to re-visit their code to change the import statements (at least), and that it is possible to simultaneously run both JDOM and JDOM2 in the same Java VM if necessary.
