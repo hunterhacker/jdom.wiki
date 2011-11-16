@@ -144,6 +144,30 @@ The infrastructure that Filter provides though is already available, and it prov
 
 In addition to the Filter interface changes, there is also now a factory class called _Filters_ (note the plural) which provides convenient ways to access Filter instances easily. Some of Filter instances are re-entrant and thread-safe, and the Filters factory will re-use these Filter instances where appropriate.
 
+
+## All Content has Content.CType
+
+A lot of JDOM processing relies on scanning sets of JDOMContent for certain types of data. This has traditionally been done using the `instanceof` operator. JDOM2 introduces the Content.CType enum which allows the type-checking to be done using the Enumeration process rather than instanceof. Additionally, this makes it possible to process Collecitons of content using a `switch` statement:
+
+```java
+  for (Content c : element.getContent()) {
+     switch (c.getCType()) {
+         case Element :
+               ... // do something with Element content
+               break;
+         .....
+     }
+  }
+```
+
+## Attribute Types Enumeration.
+
+Attributes have an Attribute Type. In JDOM 1.x the type was expressed using an int constant and lookup tables to convert the constant to a name.
+
+JDOM2 has replaced this system with an AttributeType enumeration.
+
+The way it has been done makes it possible in many cases to do a simple re-compile for JDOM2, but, in some cases you will need to change your variables from int to AttributeType (if you have code that is saving the type somewhere). If you are just referencing existing constants then it should all just work.
+
 ## StAX XML Library
 
 The StAX library has been available since almost 2003, and in 2006 it was formally introduced in to the Java6 release. The library is independently available for Java5 though.
