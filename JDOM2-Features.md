@@ -112,7 +112,7 @@ The new implementation of XPath still uses (by default) Jaxen in the back-end, b
 
 Of significance in this update is that you can use any JDOM content as the context for an XPath expression, not just Element and Document content. Also, the improved performance of the Iterators in JDOM has a very direct impact on XPath performance, so XPath expressions are now much faster.
 
-### Extended Filter
+## Extended Filter Interface
 
 Filter instances keep their `match()` method, but are now extended to have the `filter(Object)` method which returns the input value in the same generic type as the Filter.
 
@@ -133,6 +133,23 @@ The StAX library has been available since almost 2003, and in 2006 it was formal
 JDOM2 introduces input and output handlers for the StAX API, allowing JDOM documents to be built from StAX XMLStreamReader and XMLEventReader instances, and allowing JDOM to be directly output to StAX XMLStreamWriter and XMLEventWriter instances.
 
 In the 'spirit' of StAX, JDOM allows for the streams to be processed in 'fragmets', in such a way that you can parse JDOM fragments from the StAX readers whatever their source, and JDOM can be written in fragments to StAX writers.
+
+## XMLOutputter and other Outputters
+
+The guts behind this class has been completely reworked. The API itself is unchanged, but the implementation has been modified to meet the following goals:
+
+1. Consistency of output - changing the way that Namespaces are output was hard to do wihtout some changes.
+1. Consistency of subclass-interface - people wanting to subclass the XMLOutputter had a real challenge finding the right hooks.
+1. Complexity of implementation - managing the Namespaces and Format changes was a problem for performance and for complexity.
+
+This change has a significant impact on people who sub-class the XMLOutputter, but the benefit on the subclassing-API is significant.
+
+An Interface is used to describe what types of data needs to be output, and a fully functional Abstract class implementing that interface is provided. The Abstract class is compatible with JDOM 1.x output formats. For those times where using the Format class is insufficient for customizing the XMLOutput, you can choose to either implement the base interface, or using a Decorator pattern, you can subclass the Abstract class.
+
+This same mechanism has been used for implementing the new StAX Outputters.
+
+This process allows the default system to implement high-performance and reusable classes for output, while at the same time making it easier to subclass and customize the output if you need to.
+
 
 ## Core
 
