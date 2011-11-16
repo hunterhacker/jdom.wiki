@@ -10,6 +10,7 @@ This change is guaranteed to break all compatibility with JDOM1. The decision wa
 
 In addition to this obvious change, there are a lot of other changes.
 
+
 # Generics
 
 'Generics' has been applied to all levels of JDOM, in too many places to list them all, but of significance are:
@@ -20,7 +21,8 @@ In addition to this obvious change, there are a lot of other changes.
 
 Some of the major changes are described in more depth.
 
-## Collections
+
+## Generic Collections
 
 All Collection-based values now have the correct generic typing, and, where it is not possible to guarantee a generic type through the JDOM API, the Filter class can be used to 'coerce' the data in to the correct type. In other words, the Filter class not only applies a Generic typing to the data, but it (silently) filters out any content that does not conform to the Filter's specification.
 
@@ -37,6 +39,7 @@ for (CDATA cdata : rootelement.getContent(Filters.cdata()) {
   ...
 }
 ```
+
 
 ## Co-Variant Return types
 
@@ -64,11 +67,13 @@ Methods impacted by this type of change are:
 * clone()
 * CDATA.setText() now returns CDATA (not Text).
 
+
 # Functionality Additions/Enhancements
 
 The following major features have been added or updated
 
-### Content Namespaces and Namespaces-in-Scope
+
+## Content Namespaces and Namespaces-in-Scope
 
 Namespaces create a fair amount of confusion, and a number of different mechanisms existed in the code to locate and process Namespace data. These numerous internal mechanisms were not available to JDOM users, resulting in the users having to implement similar functionality in their code. These disparate mechanisms can now be replaced by just two 'standard' mechanisms:
 
@@ -104,6 +109,18 @@ Special notes about this functionality are:
 * Attributes have always been a special case for Namespaces. Non-prefixed Attributes are always in the NO_NAMESPACE namespace (even if the Attribute's parent Element has re-bound the 'default' (no-prefix) namespace to some other URI). Thus, it is possible for the Namespace set for an Attribute to be different from the Attribute's parent Element (because the Attribute can potentially re-bind the "" prefix to the "" URI). It also follows that the order of the in-scope Namespaces will always be the Attribute's Namespace, followed by other in-scope Namespaces in prefix order. The getNamspacesIntroduced() set will always be empty **unless** the Attribute re-binds the "" prefix to the "" URI.
 
 
+## Collections and Iterators
+
+All JDOM class instances that have core Java API interfaces (List, Iterator, ListIterator, etc.) now behave in the exact same way as those core API implementations. JDOM classes throw NullPointerException, ConcurrentModificationsException, ClassCastException, NoSuchElementException, IllegalStateException, etc. in the same circumstances that the core API implementations would. This provides a measure of consistency and predictability.
+
+The core JDOM Lists and Iterators have been streamlined and profiled to make them more efficient. Navigating JDOM is more efficient. One significant change in this regard is that the Filtered Content Lists in Element and Document now have a lazy-initialization process. Specifically, in JDOM 1.x, all Filtered Lists and Iterators would immediately scan and index the underlying List. In JDOM2 this process is done only as-needed.
+
+In addition, all the Iterator modification methods are now fully supported. You can use the remove() method on simple Iterators, and the add(), remove(), set() methods on ListIterator instances. This includes the now more efficient DescendantIterator that is available using the `getDescendants()` or `getDescendants(Filter)` on Element or Document.
+
+Obviously this excludes some collections which are read-only, like the results of XPath expressions, and the getNamespacesInScope() collections. Those Collections and Interators will throw UnsupportedOperationException if attempts are made to modify them.
+
+There is one significant deviation from JDOM 1.x with respect to some Collections. The Element and Document Content has been stored in a List in JDOM, and this list has always thrown a ConcurrentModificationException if a particular Content item in the List has been 'swapped' with a List.set() call (or the set() call of some other Iterator). This does not conform to the java.util.* general implementations of List because set() is not considered to be a 'structural modification' to the list (it does not change the List's size). JDOM2 replicates the behaviour of other List implementations, and the set() method call on the List of Content no longer triggers a ConcurrentModificationException in active Iterators.
+
 ## XPath
 
 The XPath library has been substantially revamped behind-the-scenes. The API is currently unchanged, though it will be changing in the near future to make the factory-type methods work correctly.
@@ -111,6 +128,7 @@ The XPath library has been substantially revamped behind-the-scenes. The API is 
 The new implementation of XPath still uses (by default) Jaxen in the back-end, but it no longer uses the 'interface layer' embedded in the Jaxen library, but implements a replacement interface layer in JDOM. The new interface layer allows for the build process to be simpler (removes the circular compile dependency). Additionally, the current JDOM layer in JAXEN only supports `org.jdom.*` classes, not `org.jdom2.*`.
 
 Of significance in this update is that you can use any JDOM content as the context for an XPath expression, not just Element and Document content. Also, the improved performance of the Iterators in JDOM has a very direct impact on XPath performance, so XPath expressions are now much faster.
+
 
 ## Extended Filter Interface
 
@@ -134,11 +152,29 @@ JDOM2 introduces input and output handlers for the StAX API, allowing JDOM docum
 
 In the 'spirit' of StAX, JDOM allows for the streams to be processed in 'fragmets', in such a way that you can parse JDOM fragments from the StAX readers whatever their source, and JDOM can be written in fragments to StAX writers.
 
+## Attribute is now Content (but Document is not?)
+
+This is a debatable change still.
+
+The Attribute class does not extend Content in JDOM 1.x. The DOM and XPath libraries each treat Attributes as 'just another Node', and Attributes have a common inheritance ancestry with other XML nodes like Text, and Comment.
+
+Since Attribute needs to follow the same parent/child relationship as other content it is useful to simply have common ancestry to deal with these relationships (and with Namespace handling).
+
+For these reasons Attribute now extends Content. This change should be transparent to most people, but, it makes it possible to do things like simply adding Attribute instances with other Content, or in the same way as other content.
+
+Specifically, calling `myelement.addContent(new Attribute("att", "val"));` is functionally equivalent to `myelement.setAttribute(new Attribute("att", "val"));`. Attribute instances added using Element.addContent() and related methods will not be visible in Element.getContent() and related method results, only in Element.getAttributes() and related methods.
+
+Thus, while 'Attribute is a Content' makes the XML tree easier to manage, it also introduces some ambiguity in the Element.addContent() and related methods.
+
+The value of this change (like all other changes) is still open for debate.
+
+
+
 ## XMLOutputter and other Outputters
 
 The guts behind this class has been completely reworked. The API itself is unchanged, but the implementation has been modified to meet the following goals:
 
-1. Consistency of output - changing the way that Namespaces are output was hard to do wihtout some changes.
+1. Consistency of output - changing the way that Namespaces are output was hard to do without some changes.
 1. Consistency of subclass-interface - people wanting to subclass the XMLOutputter had a real challenge finding the right hooks.
 1. Complexity of implementation - managing the Namespaces and Format changes was a problem for performance and for complexity.
 
@@ -150,14 +186,14 @@ This same mechanism has been used for implementing the new StAX Outputters.
 
 This process allows the default system to implement high-performance and reusable classes for output, while at the same time making it easier to subclass and customize the output if you need to.
 
+To support the Outputters the NamespaceStack and FormatStack are available. These classes are efficient ways of maintaining Namespace scopes and output state respectively. 
 
 ## Core
 
-In addition to the major extensions and features above, the following notable changes have been made too:
+In addition to the major extensions and features above a number of other notable changes have been made too.
 
-* There were a number of places in JDOM where reflection and introspection was used to determine what features were available. This sort of logic was required to support Java 1.2 while still also making certain Java 1.4 functionality possible. These places have been stripped and replaced with cleaner direct access to code functionality, which now effectively precludes support for previous versions of Java, but that's what JDOM2 is all about.
-* All JDOM class instances that have core Java API interfaces (List, Iterator, ListIterator, etc.) now behave in the exact same way as those core API implementations. JDOM classes throw NullPointerException, ConcurrentModificationsException, ClassCastException, NoSuchElementException, IllegalStateException, etc. in the same circumstances that the core API implementations would. This provides a measure of consistency and predictability.
-* The core JDOM Lists and Iterators have been streamlined and profiled to make them more efficient. Navigating JDOM is more efficient.
+### Reflection
+There were a number of places in JDOM where reflection and introspection was used to determine what features were available. This sort of logic was required to support Java 1.2 while still also making certain Java 1.4 functionality possible. These places have been stripped and replaced with cleaner direct access to code functionality, which now effectively precludes support for previous versions of Java, but that's what JDOM2 is all about.
 
 ## Input
 
