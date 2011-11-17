@@ -143,7 +143,7 @@ In addition to the Filter interface changes, there is also now a factory class c
 
 # All Content has Content.CType
 
-A lot of JDOM processing relies on scanning sets of JDOMContent for certain types of data. This has traditionally been done using the `instanceof` operator. JDOM2 introduces the Content.CType enum which allows the type-checking to be done using the Enumeration process rather than instanceof. Additionally, this makes it possible to process Collecitons of content using a `switch` statement:
+A lot of JDOM processing relies on scanning sets of JDOMContent for certain types of data. This has traditionally been done using the `instanceof` operator. JDOM2 introduces the Content.CType enum which allows the type-checking to be done using the Enumeration process rather than instanceof. Additionally, this makes it possible to process Collections of content using a `switch` statement:
 
 ```java
   for (Content c : element.getContent()) {
