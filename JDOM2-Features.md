@@ -164,6 +164,22 @@ JDOM2 has replaced this system with an AttributeType enumeration.
 
 The way it has been done makes it possible in many cases to do a simple re-compile for JDOM2, but, in some cases you will need to change your variables from int to AttributeType (if you have code that is saving the type somewhere). If you are just referencing existing constants then it should all just work.
 
+
+# SAX Parsing
+
+The SAX parsing process has been significantly revamped with the internals being reworked with 4 objectives:
+
+1. Fix a memory-reference that was not being released when it should be (issue #52)
+1. Improve the performance of parser reuse
+1. Simplify the process of specifying SAX XMLReaders
+1. Simplofy and rationalixe the processes reqired for extending SAXBuilder and SAXHandler.
+
+Some methods on SAXBuilder have been renamed to make the API more consistent (with the old names being deprecated, not removed). A whole new package has been created (org.jdom2.input.sax) to contain the classes now available to support the SAX parsing process.
+
+THe process for describing and acquiring the XMLReaders needed for SAX processing has been simplified to the extent that it should be possible to parse your document in almost any manner without having to set a SAX property or feature. JDOM should have a mechanism available that makes it possible to not have to worry about the parser settings ever again. Well, that's the goal.
+
+See the JavaDoc documentation on SAXBuilder as well as the comprehensive package documentation on the org.jdom2.input.sax package (for example, look here: http://hunterhacker.github.com/jdom/jdom2/apidocs/org/jdom2/input/sax/package-summary.html )
+
 # StAX XML Library
 
 The StAX library has been available since almost 2003, and in 2006 it was formally introduced in to the Java6 release. The library is independently available for Java5 though.
