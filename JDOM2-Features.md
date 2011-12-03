@@ -19,7 +19,7 @@ In addition to this obvious change, there are a lot of other changes.
 * [AttributeType Enumeration](./JDOM2-Feature:-AttributeType-Enumeration)
 * [SAX Parsing Updates](./JDOM2-Feature:-SAX-Parsing-Updates)
 * [StAX Support](./JDOM2-Feature:-StAX-Support)
-* [Attribute is Content](./JDOM2-Feature:-Attribute-is-Content)
+* <del>[Attribute is Content](./JDOM2-Feature:-Attribute-is-Content)</del>
 * [Outputter Updates](./JDOM2-Feature:-Outputter-Updates)
 
 
