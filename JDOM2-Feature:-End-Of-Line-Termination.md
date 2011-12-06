@@ -28,4 +28,4 @@ The Format class now supports setting the line termination sequence with the abo
 
 The second feature is implemented with the System property 'org.jdom2.output.LineSeparator'
 
-`java -D org.jdom2.output.Format.LineSeparator=SYSTEM ...`
+`java -D org.jdom2.output.LineSeparator=SYSTEM ...`
