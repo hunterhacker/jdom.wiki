@@ -18,7 +18,7 @@ JDOM2 uses [Jaxen 1.1.3](http://jaxen.codehaus.org/releases.html). It has not be
 
 # Xerces
 
-JDOM2 cannot pass all of it's tests with the Xerces parser embedded in Java6 or Java7. It needs the external third-party [Xerces jar](http://xerces.apache.org/mirrors.cgi#binary). JDOM2 is currently using version 2.11.0, and includes it in the [JDOM2 distribution](https://github.com/hunterhacker/jdom/downloads).
+JDOM2 cannot pass all of it's tests with the Xerces parser embedded in Java6 or Java7. It needs the external third-party [Xerces jar](http://xerces.apache.org/mirrors.cgi#binary). JDOM2 is currently using version 2.11.0, and includes it in the [JDOM2 distribution](https://github.com/hunterhacker/jdom/downloads). They are also included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
 
 Read the documentation for Xerces, but in short if you want to download your own copy, you download a zip file, you extract it, and then you put the xercesImpl.jar and the xml-apis.jar files from that zip in your classpath.
 
@@ -33,16 +33,24 @@ The base Java6 and Java7 versions of the parsers successfully process almost all
 
 JDOM2 is managed with [Ant 1.8.2](http://ant.apache.org/). Ant uses some features of Ant 1.8.2 which are not present in previous versions (specifically the junit 'batchtest/sort' mechanism). There may be other issues with previous versions of ant. Newer versions of Ant should work fine too.
 
+The Ant libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
+
 # JUnit
 
-JDOM2 has a comprehensive test suite in [JUnit](https://github.com/KentBeck/junit/downloads). All tests have been built and run with JUnit 4.8.2. There are newer versions available which should also work...
+JDOM2 has a comprehensive test suite in [JUnit](https://github.com/KentBeck/junit/downloads). All tests have been built and run with JUnit 4.8.2. There are newer versions available which should also work.
+
+The JUnit libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
 
 # Cobertura
 
 JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) of the Unit tests.
 
+The Cobertura libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
+
 # StAX
 
-StAX consists of an API and an implementation of that API. Java6 and 7 include both. Java 5 contains neither. [Woodstox](http://woodstox.codehaus.org/) is an open-source implementation of StAX that is based on an extended StAX2.0 (unofficial) API.
+StAX consists of an API and an implementation of that API. Java6 and 7 include both. Java 5 contains neither. [Woodstox](http://woodstox.codehaus.org/) is an open-source implementation of StAX that is based on an extended StAX2.0 (unofficial) API. Woodstox can be used with Java5 to provide StaAX support. Woodstox includes additional functionality beyond the core StAX API, so you may want to use Woodstox with Java6 and Java7 implementations anyway. JDOM2 does not require Woodstox.
 
-JDOM2 works with either the Java built-in code, or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in code. JDOM2 is tested with the built-in Java6 code. Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quotin reasons.
+JDOM2 works with either the Java built-in code, or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in code. JDOM2 is tested with the built-in Java6 code. Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quoting reasons.
+
+The WoodStox libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
