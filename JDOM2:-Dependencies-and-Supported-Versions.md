@@ -55,4 +55,4 @@ StAX consists of an API and an implementation of that API. Java6 and 7 include b
 
 JDOM2 works with either the Java built-in code, or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in code. JDOM2 is tested with the built-in Java6 code. Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quoting reasons.
 
-The WoodStox libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
+The Woodstox libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
