@@ -2,7 +2,7 @@ This page describes the effort toward a JDOM 2.0 and provides an entry point for
 
 # JDOM 2.0 Motivation
 
-The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics.  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.  Yes there's downsides (<http://markmail.org/message/avsyrgfii7z3u6m5>) but it's probably worth it.
+The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics (See the [./JDOM2:-Dependencies-and-Supported-Versions](Java Dependencies/Versions page)).  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.  Yes there's downsides (<http://markmail.org/message/avsyrgfii7z3u6m5>) but it's probably worth it.
 
 How much backward compatibility will we break?  Only what's necessary.  We may maintain source code compatibility so all a programmer will need to do is update their package imports and recompile their project.  But if we decide as a group that some changes are so advantageous they're worth requiring code edits, we'll do it.
 
@@ -61,11 +61,12 @@ JDOM 2.0 information is a little scattered in the github site. These wiki pages 
 
 Here are the references to the major JDOM 2.0 web-based resources.
 
+* [JDOM 2.0 Dependencies and Supported Versions](./JDOM2:-Dependencies-and-Supported-Versions) - JDOM2 limitations and requirements.
 * [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
 * [JDOM 2.0 API Documentation](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 JUnit Report](http://hunterhacker.github.com/jdom/jdom2/junit.report/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Code Coverage Report](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Performance Report](http://hunterhacker.github.com/jdom/jdom2/performance.html) - Occasionally updated.
-
+* [JDOM 2.0 on Java5](./JDOM2:-Using-Java5) - issues, limitations, and workarounds.
 
