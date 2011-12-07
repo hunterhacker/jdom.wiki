@@ -33,4 +33,4 @@ JDOM2 has a comprehensive test suite in [JUnit](https://github.com/KentBeck/juni
 
 # Cobertura
 
-JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage]() of the Unit tests.
+JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) of the Unit tests.
