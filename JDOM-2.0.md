@@ -1,4 +1,4 @@
-This page describes the effort toward a JDOM 2.0 and provides an entry point for all the information you need on JDOM2. Skip to the end of this page to get the status of JDOM 2.0 and a list of JDOM 2.0 related pages.
+This page describes the effort toward a JDOM 2.0 and provides an entry point for all the information you need on JDOM2. Skip to the end of this page to get the status of JDOM 2.0 and a list of [JDOM 2.0 related pages](#links).
 
 # JDOM 2.0 Motivation
 
@@ -39,13 +39,13 @@ People who have volunteered to be heavily involved in the project:
 
 0. Migrate the code from CVS to GitHub (keeping all the history).  DONE - see [SOURCE](../tree/) and for the procedure see [CVS to Git](CVS-to-Git)
 0. Create a branch for 2.0  DONE - see [Source Branches and JDOM2](Source-Branches-and-JDOM2)
-0. Do the basic package renames. DONE - code is 'rebased' to org.jdom2 and the AllTests junit suite runs. See [Commit](../commit/2ce8a11adc66d0195143ec253af4664e73f94101)
+0. Do the basic package renames. DONE - code is 'rebased' to org.jdom2 and the AllTests junit suite runs. See [Commit 2ce8a11a...](../commit/2ce8a11adc66d0195143ec253af4664e73f94101)
 0. Fix the test case that's currently failing (test_TCM__void_setExpandEntities_boolean) DONE - this was pobably not broken. Probably because I used JUnit 4 when I reported the failure.
 0. Upgrade the JUnit libraries and tests - DONE All tests using JUnit4 structures now.
 0. Use [Emma](http://emma.sourceforge.net/) to build up the JUnit test cases to get much better coverage of the junit tests on JDOM (currently have only got 40% coverage of the org.junit code from the JUnit test cases....). Fix any issues that arise in untested code. DONE - Using [Cobertura](http://cobertura.sourceforge.net/) instead of Emma
 0. Modify the core code and the test harness together to implement the changes - document what changes are made so that we can get a list of [rules for migration from JDOM 1 to JDOM 2](./JDOM2--Migration-Issues).  IN PROGRESS
 0. Confirm any deviations from 'compatibility' with the jdom-interest list to ensure that all changes are reasonable. IN PROGRESS
-0. Complete the migration, ensure all JavaDoc is complete. All Tests are run, and code test coverage is 'complete'. IN PROGRESS
+0. Complete the migration, ensure all JavaDoc is complete. All Tests are run, and code test coverage is 'complete'. IN PROGRESS but constantly updated for each snapshot see [the JDOM 2.0 links](#links)
 
 # JDOM 2.0 Status
 
@@ -55,7 +55,7 @@ JDOM 2.0 has got to the point where regular snapshots are being released. All JD
 
 There are currently only smallish features that are outstanding on JDOM 2.0. The big features have been completed. See the [https://github.com/hunterhacker/jdom/issues?sort=created&direction=desc&state=open&page=1](issue tracker) for what's outstanding.
 
-# JDOM 2.0 links
+# JDOM 2.0 links <a name="links" />
 
 JDOM 2.0 information is a little scattered in the github site. These wiki pages are used for tracking some of the major features and non-javadoc documentation. The GitHub Downloads page is used to provide development snapshot downloads. The Github web-pages are used to supply HTML-based content, including the JavaDoc, Performance, JUnit, and Coverage reports.
 
