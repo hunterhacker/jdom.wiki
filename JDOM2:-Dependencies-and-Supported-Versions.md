@@ -4,7 +4,7 @@ JDOM depends on a number of third-party libraries and executables. This page doc
 
 Supported Java versions:
 
-'JDOM2 is supported on Java6 and later. JDOM2 will run on Java5 with some limitations.'
+`JDOM2 is supported on Java6 and later. JDOM2 will run on Java5 with some limitations.`
 
 JDOM2 requires Java6 or later to have its full functionality available. JDOM2 will run on Java5 with some limitations, and some known issues. See [the JDOM2/Java5 page](./JDOM2:-Using-Java5) for details. JDOM2 will not run at all on Java 1.4 or older.
 
