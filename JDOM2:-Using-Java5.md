@@ -1,4 +1,4 @@
-Please see the [JDOM2 SUpported Versions page](./JDOM2:-Dependencies-and-Supported-Versions) for a statement about Java supported versions.
+Please see the [JDOM2 Supported Versions page](./JDOM2:-Dependencies-and-Supported-Versions) for a statement about Java supported versions.
 
 JDOM2 does not fully support Java5 out-of-the-box. JDOM2 uses some Java6 features that have to be added in to Java 5 to make them work. Additionally, even when the code runs on Java5, there are a few Java5 issues which may affect your program. This page documents how to set up JDOM2 in a Java5 envionment, what limitations you may run in to, and how you may be able to work around those limitations.
 
