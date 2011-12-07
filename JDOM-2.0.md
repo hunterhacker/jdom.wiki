@@ -64,7 +64,7 @@ Here are the references to the major JDOM 2.0 web-based resources.
 * [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
 * [JDOM 2.0 API Documentation](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html) - revised to match the most recent posted snapshot download
-* [JDOM 2.0 JUnit Report](http://hunterhacker.github.com/jdom/jdom2/junit-report/index.html) - revised to match the most recent posted snapshot download
+* [JDOM 2.0 JUnit Report](http://hunterhacker.github.com/jdom/jdom2/junit.report/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Code Coverage Report](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Performance Report](http://hunterhacker.github.com/jdom/jdom2/performance.html) - Occasionally updated.
 
