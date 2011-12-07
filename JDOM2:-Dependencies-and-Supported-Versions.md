@@ -14,7 +14,9 @@ If you experience a problem with JDOM2 please inform the mailing list. Issues re
 
 # Jaxen
 
-JDOM2 uses [Jaxen 1.1.3](http://jaxen.codehaus.org/releases.html). It has not been tested with any other versions. There is a known problem in Jaxen [JAXEN-215](http://jira.codehaus.org/browse/JAXEN-215) that affects JDOM when retrieving Attribute or Namespace nodes from an XPath expression, where the order of these valuesa re not the same as the way they are returned from the native JDOM methods.
+JDOM2 uses [Jaxen 1.1.3](http://jaxen.codehaus.org/releases.html). It has not been tested with any other versions. There is a known problem in Jaxen [JAXEN-215](http://jira.codehaus.org/browse/JAXEN-215) that affects JDOM when retrieving Attribute or Namespace nodes from an XPath expression, where the order of these values are not the same as the way they are returned from the native JDOM methods.
+
+JDOM2 includes the jaxen 1.1.3 jar in the [JDOM2 distribution](https://github.com/hunterhacker/jdom/downloads). It is also included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
 
 # Xerces
 
