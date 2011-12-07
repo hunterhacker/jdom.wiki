@@ -12,7 +12,7 @@ JDOM2 uses [Jaxen 1.1.3](http://jaxen.codehaus.org/releases.html). It has not be
 
 # Xerces Version
 
-JDOM2 cannot pass all of it's tests with the Xerces parser embedded in Java6 or Java7. It needs the external third-party [Xerces jar](http://xerces.apache.org/mirrors.cgi#binary). JDOM2 is currently using version 2.11.0, and includes them in the JDOM2 distribution.
+JDOM2 cannot pass all of it's tests with the Xerces parser embedded in Java6 or Java7. It needs the external third-party [Xerces jar](http://xerces.apache.org/mirrors.cgi#binary). JDOM2 is currently using version 2.11.0, and includes it in the [JDOM2 distribution](https://github.com/hunterhacker/jdom/downloads).
 
 Read the documentation for Xerces, but in short if you want to download your own copy, you download a zip file, you extract it, and then you put the xercesImpl.jar and the xml-apis.jar files from that zip in your classpath.
 
@@ -21,7 +21,7 @@ JDOM2 snapshots (and probably the final JDOM2 packages) are shipped with these t
 The base Java6 and Java7 versions of the parsers successfully process almost all of the JDOM2 test harness. The following are the basic issues with the embedded Java parsers (the failing tests):
 
 * You cannot completely suppress the expansion of external entitites from DTD's (SAXBuilder.setExpandEntities(false) does not work as expected);
-* DOM parsing using XML Schema validation of XML Documents with XML Schemas that use xmllink references appears to be broken, and the linked XSD documents are ignored.
+* DOM parsing using XML Schema validation of XML Documents that use xmllink references appears to be broken, and the linked XSD documents are ignored.
 
 # Ant Version
 
@@ -34,3 +34,9 @@ JDOM2 has a comprehensive test suite in [JUnit](https://github.com/KentBeck/juni
 # Cobertura
 
 JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) of the Unit tests.
+
+# StAX
+
+StAX consists of an API and an implementation of that API. Java6 and 7 include both. Java 5 contains neither. [Woodstox](http://woodstox.codehaus.org/) is an open-source implementation of StAX that is based on an extended StAX2.0 (unofficial) API.
+
+JDOM2 works with either the Java built-in code, or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in code. JDOM2 is tested with the built-in Java6 code. Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quotin reasons.
