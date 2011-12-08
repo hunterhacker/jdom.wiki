@@ -4,13 +4,20 @@ JDOM2 depends on a number of third-party libraries and executables. This page do
 
 Supported Java versions:
 
-`JDOM2 is supported on Java6 and later. JDOM2 will run on Java5 with some limitations.`
+Summary: `JDOM2 is supported on Java6 and later. JDOM2 will run on Java5 with some limitations.`
 
-JDOM2 requires Java6 or later to have its full functionality available. JDOM2 will run on Java5 with some limitations, and some known issues. See [the JDOM2/Java5 page](./JDOM2:-Using-Java5) for details. JDOM2 will not run at all on Java 1.4 or older.
+JDOM2 will not run at all on Java 1.4 or older.
 
 JDOM2 is tested fully with Java6 and Java7. All tests are expected to pass on these platforms (except 3 tests failing on Java6 because of a Jaxen issue). JDOM2 is tested in a limited way on Java5 with a few documented test failures.
 
-If you experience a problem with JDOM2 please inform the mailing list. Issues reproducable in Java6 and later will recieve 'immediate' attention.
+If you experience a problem with JDOM2 please inform the mailing list. A more comprehensive statement about JDOM2 support of Java versions is:
+
+* JDOM2 will support Java6 and newer.
+* JDOM2 core functionality will run on Java5 with some limitations, documented issues, and workarounds.
+* issues in JDOM2 will be addressed if they are reproduced in Java6 or later
+* issues that affect Java5 only will also be considered, but with closer scrutiny. A fix will not be considered if it (negatively) impacts functionality in later Java versions.
+
+The list of issues and workarounds with JDOM2 on Java5 will be maintained: https://github.com/hunterhacker/jdom/wiki/JDOM2:-Using-Java5
 
 # Jaxen
 
