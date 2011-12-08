@@ -17,7 +17,7 @@ If you experience a problem with JDOM2 please inform the mailing list. A more co
 * issues in JDOM2 will be addressed if they are reproduced in Java6 or later
 * issues that affect Java5 only will also be considered, but with closer scrutiny. A fix will not be considered if it (negatively) impacts functionality in later Java versions.
 
-The list of issues and workarounds with JDOM2 on Java5 will be maintained: https://github.com/hunterhacker/jdom/wiki/JDOM2:-Using-Java5
+The list of issues and workarounds with JDOM2 on Java5 will be maintained: [JDOM and Java5](https://github.com/hunterhacker/jdom/wiki/JDOM2:-Using-Java5)
 
 # Jaxen
 
