@@ -4,6 +4,29 @@ JDOM2 does not fully support Java5 out-of-the-box. JDOM2 uses some Java6 feature
 
 Note that bugs encountered in JDOM2 when running under Java5 are likely to be set with a very low priority unless they can be reproduced in Java6 or later.
 
+# Technical notes about JDOM and Java5
+
+The following lists those Java6-and-newer features which have had to be accomodated to make the code run in Java5. This is a growing list of 'what not to do' in JDOM2 to maintain Java5 runtime compatibility.
+
+* avoid Arrays.copyOf(...) - JDOM2 has implemented an alternate org.jdom2.util.ArrayCopy.copyOf(Object[], int)
+* avoid use of ArrayDeque - use LinkedList or some other alternate.
+* avoid use of some javax.xml.XMLConstants constants which can disappear if you include StAX in a Java5 runtime. This is a complicated one, byt the StAX API is in JSR173, and this ships as a javax.xml.* API. This JSR library includes javax.xml.XMLConstants, but not all of the XMLConxtants are defined. This can cause wierd problems. As a consequence, avoid use of XMLConstants: FEATURE_SECURE_PROCESSING, W3C_*
+* avoid use of 'Source' based inputs for StAX parsers - Java5 does not support javax.xml.stream.XMLInputFactory methods with javax.xml.transform.Source arguments.
+* avoid use of org.xml.sax.ext.DefaultHandler2 because it has a major bug in Java5: I can't find the actual bug, but these are symptoms - https://issues.apache.org/bugzilla/show_bug.cgi?id=38316 and https://issues.apache.org/jira/browse/XERCESJ-1261
+
 # Xerces
 
-Java5 internally contains an Xerces parser, but it is buggy, old, and slow. It is recommended that you include the latest Xerces parser independantly on your classpath. The version JDOM2 is tested with is Xerces 2.11
+Java5 internally contains an Xerces parser, but it is buggy, old, and slow. It is recommended that you include the latest Xerces parser independantly on your classpath. The version JDOM2 is tested with is Xerces 2.11.0. It is 'unwise' to run JDOM with the Java5 internal SAX parser. You get what you deserve ...
+
+To use Xerces with Java5 you need to include both the xercesImpl.jar and the xml-apis.jar in your classpath.
+
+# StAX
+
+To make JDOM2's StAX support work in Java5 you need to include the StAX API, and an implementation of that API. There are basically just two implementations available: the 'reference' and the Woodstox implementations.
+
+JDOM2 is tested with the reference implementation.
+
+To include the reference implementation you need both the API and the implementation: jsr173_1.0_api.jar and sjsxp.jar respectively. You can get them [from the JSR173 team source](http://sjsxp.java.net/#downloads) or pull them from stax folder of the jdom2_dev_jars.zip file on the [Downloads page](/hunterhacker/jdom/downloads). Note that the jsr173_1.0_api.jar contains a limited/broken version of the javax.xml.XMLConstants class, so beware of your classpath order.
+
+Alternatively you can run the Woodstox implementation. You can read the Woodstox documentation for running Woodstox in Java5, which you should do anyway, but before you download things you will likely find everything you need in the jdom2_dev_jars.zip file on the [Downloads page](/hunterhacker/jdom/downloads).
+
