@@ -1,0 +1,3 @@
+[org.jdom2.JDOMConstants](http://hunterhacker.github.com/jdom/jdom2/apidocs/org/jdom2/JDOMConstants.html) has been introduced to centralize a lot of constants that are commonly used in the JDOM code or by JDOM users.
+
+Using the JDOMConstants class instead of String constants scattered through the code reduces the possibility of introducing 'typo' type bugs, and it allows you to easily look up values too.
