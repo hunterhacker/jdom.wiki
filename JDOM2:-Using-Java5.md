@@ -30,3 +30,14 @@ To include the reference implementation you need both the API and the implementa
 
 Alternatively you can run the Woodstox implementation. You can read the Woodstox documentation for running Woodstox in Java5, which you should do anyway, but before you download things you will likely find everything you need in the jdom2_dev_jars.zip file on the [Downloads page](/hunterhacker/jdom/downloads).
 
+# Known Issues
+
+### XMLSchema and SchemaFactory.newSchema()
+
+In Java5 there appears to be an issue with using javax.xml.validation.SchemaFactory.newSchema() method. This method is supposed to create a Schema instance that validates using the internal XSD Schema references on the input document. In Java5 this works to the extent that the XSD document is specified, but xmllink references on that XSD schema are not followed. In particular, and for example, there are two test cases in [TestSAXComplexSchema](https://github.com/hunterhacker/jdom/blob/master/test/src/java/org/jdom2/test/cases/input/TestSAXComplexSchema.java). The first test case uses xerces-specific initialization to set up the SAXBuilder. The second uses the general SchemaFactory.newSchema() mechanism. In Java5 the first test succeeds, and the second fails.
+
+In Java5, if you have (very) complicated xmllink references in the XML Schema definitions for your documents then you should use the parser-specific mechanisms to initialize SAXBuilder.
+
+### StAX XMLInputFactory and javax.xml.transform.Source
+
+Support of Source inputs for XMLInputFactory is apparently optional. In Java5 these methods throw UnsupportedOperationException. Do not use them.
