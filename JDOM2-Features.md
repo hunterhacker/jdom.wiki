@@ -22,6 +22,7 @@ In addition to this obvious change, there are a lot of other changes.
 * <del>[Attribute is Content](./JDOM2-Feature:-Attribute-is-Content)</del>
 * [Outputter Updates](./JDOM2-Feature:-Outputter-Updates)
 * [End-of-line Sequence](./JDOM2-Feature:-End-Of-Line-Termination)
+* [JDOMConstants](./JDOM2-Feature:-JDOMConstants)
 
 
 In addition to the major extensions and features above a number of other notable changes have been made too.
