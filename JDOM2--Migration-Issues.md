@@ -1,24 +1,69 @@
-The following are queries coming up as part of the JDOM2 migration.
+This page details the process for migrating from JDOM 1.x to JDOM2. It lays out a potential 'procedure' for doing the migration, and documents some 'gotcha' issues that you may encounter. It will only bring your code to the point where it compiles and works, but there are lots of functional enhancements that you should also apply to get the best JDOM2 experience.
 
-To foster discussion, they have been broken down in to various sections. This page will be used as the basis for writing a migration document (or this page may just become the migration document...).
+JDOM2 is designed to be **incompatible** with JDOM 1.x (it is in org.jdom2.* instead of org.jdom.*). This means that you cannot just drop-in JDOM2. You need to make code changes. Apart from the changed package name though, the rest of JDOM2 is mostly compatible with JDOM 1.x. This means that, after changing the org.jdom2 import statements there is a very good chance that everything will 'just work'. There are small issues you may encounter that require code changes though these should be rare.
 
-# Open Discussions.
+Once the code compiles with JDOM2 (after importing org.jdom2 instead of org.jdom) you can then do a number of things to tidy up your code and eliminate generics warnings.
 
-Potential issues? Are these issues? What do you think?
+# One Potential Procedure
 
-* org.jdom2.transform.JDOMResult has: public final static String JDOM_FEATURE = "http://org.jdom2.transform.JDOMResult/feature";
-* org.jdom2.transform.JDOMSource has: public final static String JDOM_FEATURE = "http://org.jdom2.transform.JDOMSource/feature";
-* org.jdom2.xpath.XPath has:    private final static String  XPATH_CLASS_PROPERTY = "org.jdom2.xpath.class";
+In your code:
 
-XPath API does not have a 'factory-type' interface. This makes it impossible to use two different XPath engines concurrently in the same JVM. The API needs to be re-visited.
+1. include the new jdom2.jar in the classpath (keep the old jdom jar in the path for the moment).
+1. Search/replace 'import org.jdom.' with 'import org.jdom2.'
+1. compile the code - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
+1. remove the jdom.jar Jar file from the classpath
+1. compile the code - check for old references that got missed somehow...
+1. Run your code
+1. ....
+1. profit ?
 
-The following issues have come up as part of the JUnit coverage expansion.
+If you run in to any issues that are not 'import' related, then check out the 'gotcha' sections. If your issue is not addressed in the 'gotcha' sections, please drop a note on the jdom-interest mailing list.
 
-* Issue #13 - Convert all Exception types in the Collections-based structures (ContentList, FilterList, AttributeList) to throw Exceptions that match the Collections API specification. Specifically, JDOM throws IlegalAddException(Which is n IllegalArgumentException) for all illegal adds, but the List API specifies that for lists that have constraints on the data types, and whether they accept null values, that those lists should also throw ClassCastException and NullPointerException respectively. In order for the JUnit tests to be consistent with the 'baseline' (ArrayList), I have converted the code to throw the specifiec types, but this is up for discussion and could be reverted.
+# Migtation Gotcha's
 
-* Issue #18 - Filter interface should include and() or() and negate().
+There are two basic categories of issues you may encounter with a migration:
 
-# Decided, but not implemented migraton issues
+* you extended existing JDOM Classes for example you needed to create your own special SAXBuilder or custom Element instances.
+* you just use JDOM functionality and you have not customized JDOM itself - but you have run in to a problem.
+
+If you just 'use' JDOM (and have not customized it) then read up on the known 'Simple' migrarion issues. If you have customized JDOM then you will need to read up on the SubClassing Gotchas.
+
+## Simple Gotchas
+
+### AttributeType
+
+The AttributeType enumeration is [new in JDOM2](./JDOM2-Feature:-AttributeType-Enumeration). In most cases JDOM users never pay attention to the Attribute Type (ID, CDATA, NMTOKEN, etc.). In the rare case where the user does track the Attribute Type, it has been tracked using the constants in Attribute. For example, if you need to [create a particular Typed Attribute](http://jdom.org/docs/apidocs/org/jdom/Attribute.html#Attribute%28java.lang.String,%20java.lang.String,%20int%29) in JDOM 1.x:
+
+```java
+// JDOM 1.x example
+Attribute idatt = new Attribute("id", "value", Attribute.ID_TYPE);
+```
+
+In JDOM 1.x the Attribute.ID_TYPE is referenced to the int value 2.
+
+In JDOM2 the new AttributeType Enumeration contains all the same Attribute types as JDOM 1.x, but they are enumerated values, not ints. Additionally, the Attribute class has constants that references members of the AttributeType enum. Thus, in JDOM2, the exact same code as the example JDOM 1.x above will work.
+
+```java
+// JDOM2 example same as JDOM 1.x
+Attribute idatt = new Attribute("id", "value", Attribute.ID_TYPE);
+
+// Identical JDOM2 example using direct AttributeType Enum instead of reference to enum member
+Attribute idatt = new Attribute("id", "value", AttributeType.ID);
+```
+
+To keep as much compatibility as possible, JDOM2 has implemented the enum in the same order as JDOM 1.x which means that the 'ordinal' of each AttributeType member is the same as the JDOM 1.x constant value.
+
+JDOM2 additionally has kept all the old methods in the API and uses an int-based conversion to convert int values to the respective AttributeType member.
+
+The problem with the AttributeType enum is that it is not an int any more, so, any user classes that keep a reference to a type will have to have the variable type upgraded to 'AttributeType'.
+
+This should be a very rare instance where this happens, and the fix is simple - change the variable type from 'int' to 'org.jdom2.AttributeType'.
 
 
-# Fully complete issues.
+
+## SubClassing Gotchas
+
+These issues are more complicated to describe, and harder to fix. If you subclass though, you should already have a good understanding of JDOM internals. So, here's just a list of the subclassing API's that have changed in JDOM2, and will impact your subclass code:
+
+1. SAXBuilder
+1. XPath
