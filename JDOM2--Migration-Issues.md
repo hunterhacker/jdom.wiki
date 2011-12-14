@@ -30,6 +30,16 @@ If you just 'use' JDOM (and have not customized it) then read up on the known 'S
 
 ## Simple Gotchas
 
+### Collections and Exceptions
+
+The Content and Attribute 'List' code in JDOM2 has been revised to throw the same types of exceptions as the 'core' java.util.List classes. This makes JDOM2 more predictable for people familiar with 'standard' java.util.List implementations.
+
+These changes have had subtle influences on 'exceptions' in JDOM2. Specifically, in the past certain types of data threw IllegalArgumentException but will now instead may throw NullPointerException (when null), or ClassCastException (if appropriate in some instances).
+
+Other small issues that may have a subtle impact are ConcurrentModificationException, which in JDOM 1.x did not behave quite the same as the standard List implementations (but now does in JDOM2).
+
+Thus, there is the small possiblility that you may encounter different exceptions in JDOM2 than JDOM 1.x.
+
 ### AttributeType
 
 The AttributeType enumeration is [new in JDOM2](./JDOM2-Feature:-AttributeType-Enumeration). In most cases JDOM users never pay attention to the Attribute Type (ID, CDATA, NMTOKEN, etc.). In the rare case where the user does track the Attribute Type, it has been tracked using the constants in Attribute. For example, if you need to [create a particular Typed Attribute](http://jdom.org/docs/apidocs/org/jdom/Attribute.html#Attribute%28java.lang.String,%20java.lang.String,%20int%29) in JDOM 1.x:
