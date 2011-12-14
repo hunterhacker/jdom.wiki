@@ -65,5 +65,6 @@ This should be a very rare instance where this happens, and the fix is simple - 
 
 These issues are more complicated to describe, and harder to fix. If you subclass though, you should already have a good understanding of JDOM internals. So, here's just a list of the subclassing API's that have changed in JDOM2, and will impact your subclass code:
 
-1. SAXBuilder
-1. XPath
+1. [SAXBuilder](./JDOM2-Feature:-SAX-Parsing-Updates)
+1. [XPath](./JDOM2-Feature:-XPath-Upgrade)
+1. [Filter](./JDOM2-Feature:-Extended-Filter) 
