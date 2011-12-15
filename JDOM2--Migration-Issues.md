@@ -10,6 +10,8 @@ In your code:
 
 1. include the new jdom2.jar in the classpath (keep the old jdom jar in the path for the moment).
 1. Search/replace 'import org.jdom.' with 'import org.jdom2.'
+1. Fix places where you no longer need @SuppressWarnings(...) annotations
+1. Fix places where you are using deprecated methods... there is a table of replacement mechanisms below.
 1. compile the code - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
 1. remove the jdom.jar Jar file from the classpath
 1. compile the code - check for old references that got missed somehow...
@@ -21,12 +23,31 @@ If you run in to any issues that are not 'import' related, then check out the 'g
 
 # Migtation Gotcha's
 
-There are two basic categories of issues you may encounter with a migration:
+There are three basic categories of issues you may encounter with a migration:
 
 * you extended existing JDOM Classes for example you needed to create your own special SAXBuilder or custom Element instances.
-* you just use JDOM functionality and you have not customized JDOM itself - but you have run in to a problem.
+* you just use JDOM, but a method has been deprecated.
+* you just use JDOM functionality and you have not customized JDOM itself - but you have run in to some other problem.
 
-If you just 'use' JDOM (and have not customized it) then read up on the known 'Simple' migrarion issues. If you have customized JDOM then you will need to read up on the SubClassing Gotchas.
+If you just 'use' JDOM (and have not customized it) then read up on the Deprecation, and known 'Simple' migration issues. If you have customized JDOM then you will need to read up on the SubClassing Gotchas.
+
+## Deprecation
+
+JDOM2 has deprecated some methods. Each deprecated method has a new substitute mechanism available. There is no deprecated 'functionality', only the way to accesscertain functionality has changed.
+
+The following is a list of deprecated mthods, and the most likely substitution for the deprecated method.
+
+### SAXBuilder
+
+There are now three 'Factory' concepts in SAXBuilder, so set/getFactory() has been replaced with set/getJDOMFactory()
+
+The 'boolean' get*() methods like getExpandEntities() have been replaced with is*() methods like isExpandEntities()
+
+There is a new XMLReaderJDOMFactory concept, which replaces the boolean 'validation' and the string-based SAXParser name concept. This has resulted in the deprecation of the get/setValidation() methods and the similar constructors, as well as the deprecation of the 'String' constructors.
+
+For the deprecated boolean methods/constructors, use the appropriate replacement XMLReaderJDOMFactory instance, probably either XMLReaderSingletons.DTDVALIDATION or XMLReaderSingletons.NOVALIDATION
+
+For the deprecated String constructors, use the replacement XMLReaderSAX2Factory constructors.
 
 ## Simple Gotchas
 
