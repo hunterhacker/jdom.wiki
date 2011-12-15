@@ -51,9 +51,9 @@ People who have volunteered to be heavily involved in the project:
 
 JDOM2.0 is close to a 'beta' release. Probably a 'Christmas' release, prior to 2012. As 'beta' code goes, the JDOM2 code is very stable. A comprehensive JUnit test suite was built on JDOM 1.x, and this harness was then used to ensure stability in the JDOM2.0 development process. We can say, with a high level of confidence, that JDOM 2.0 (even the beta version) will be as stable, perhaps even more stable than JDOM 1.0 since it has a number of bug fixes not available in JDOM 1.x
 
-JDOM 2.0 has got to the point where regular snapshots are being released. All JDOM 2.0 snapshots are availablke on the github [https://github.com/hunterhacker/jdom/downloads](Downloads) page. See the JDOM 2.0 Snapshots wiki page for the details on the snapshots.
+JDOM 2.0 has got to the point where regular snapshots are being released. All JDOM 2.0 snapshots are availablke on the github [Downloads](https://github.com/hunterhacker/jdom/downloads) page. See the JDOM 2.0 Snapshots wiki page for the details on the snapshots.
 
-There are currently only smallish features that are outstanding on JDOM 2.0. The big features have been completed. See the [https://github.com/hunterhacker/jdom/issues?sort=created&direction=desc&state=open&page=1](issue tracker) for what's outstanding.
+There are currently only smallish features that are outstanding on JDOM 2.0. The big features have been completed. See the [issue tracker](https://github.com/hunterhacker/jdom/issues?sort=created&direction=desc&state=open&page=1) for what's outstanding.
 
 # JDOM 2.0 links <a name="links" />
 
@@ -64,6 +64,7 @@ Here are the references to the major JDOM 2.0 web-based resources.
 * [JDOM 2.0 Dependencies and Supported Versions](./JDOM2:-Dependencies-and-Supported-Versions) - JDOM2 limitations and requirements.
 * [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
+* [JDOM 1.x to JDOM 2.0 Migration Guide](./JDOM2--Migration-Issues)
 * [JDOM 2.0 API Documentation](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 JUnit Report](http://hunterhacker.github.com/jdom/jdom2/junit.report/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Code Coverage Report](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) - revised to match the most recent posted snapshot download
