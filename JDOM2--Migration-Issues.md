@@ -45,7 +45,7 @@ The 'boolean' get*() methods like getExpandEntities() have been replaced with is
 
 There is a new XMLReaderJDOMFactory concept, which replaces the boolean 'validation' and the string-based SAXParser name concept. This has resulted in the deprecation of the get/setValidation() methods and the similar constructors, as well as the deprecation of the 'String' constructors.
 
-For the deprecated boolean methods/constructors, use the appropriate replacement XMLReaderJDOMFactory instance, probably either XMLReaderSingletons.DTDVALIDATION or XMLReaderSingletons.NOVALIDATION
+For the deprecated boolean methods/constructors, use the appropriate replacement XMLReaderJDOMFactory instance, probably either XMLReaders.DTDVALIDATION or XMLReaders.NOVALIDATION
 
 For the deprecated String constructors, use the replacement XMLReaderSAX2Factory constructors.
 
