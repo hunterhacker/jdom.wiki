@@ -59,7 +59,7 @@ JDOM2 replaces XPath with: XPathFactory, XPathExpression, XPathBuilder, and XPat
 
 An XPathFactory instance is the user-facing API to a specific implementation of an XPath library. For example there is a Jaxen-specific XPathFactory.
 
-XPathFactory provides staic mecthods to access a default XPath library (instance()), and also provides a static means to create instances of non-default XPath library implementations (newInstance(factory-name)).
+XPathFactory provides static mecthods to access a default XPath library (instance()), and also provides a static means to create instances of non-default XPath library implementations (newInstance(factory-name)).
 
 The factory is then used to compile XPathExpression instances.
 
@@ -103,7 +103,7 @@ JDOM2 XPaths are very different from JDOM 1.x. The JDOM2 XPath API:
 1. is able to have multiple XPath back-end implementations operating simultaneously.
 1. it is able to support XPath2.0 libraries because it only uses the most simple functional entry points. Any special variable and return values can be easily handled with appropriae filtering on the results.
 
-JDOM 1.x Compatibility
+# JDOM 1.x Compatibility
 
 Because such a large change has happened it becomes difficult to maintain compatibility with JDOM 1.x. There are some options, but it seems simplest to just deprecate the old JDOM 1.x XPath class, and to have the new JDOM2 API alongside the old API. This may lead to some confusion with people seeing the XPath class, and thinking it is still useful, but the deprecation message should make that unlikely.
 
