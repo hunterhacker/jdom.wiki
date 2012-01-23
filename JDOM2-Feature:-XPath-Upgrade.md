@@ -1,4 +1,4 @@
-The XPAth API is being rewritten in JDOM2. This is a drastic step to undertake, so here is the motivation on why it is necessary.
+The XPath API is being rewritten in JDOM2. This is a drastic step to undertake, so here is the motivation on why it is necessary.
 
 ## Why XPath in JDOM 1.x is broken.
 
@@ -8,7 +8,7 @@ JDOM has a single static method setXPathClass(String classname).
 
 The problems with this are:
 
-1. JDOM could be used by many different places in a code base. One code point may change the defalt class but another unrelated code point could suddenly start failing because it is not using the right library. This could cause odd issues that are hard to debug.
+1. JDOM could be used by many different places in a code base. One code point may change the default class but another unrelated code point could suddenly start failing because it is not using the right library. This could cause odd issues that are hard to debug.
 1. There is no way to have a thread-safe way of having multiple concurrent active XPath libraries.
 1. it is slow to have to use reflection to create each XPath instance each time (with a Constructor instance).
 
@@ -28,13 +28,13 @@ Thus, using the namespaces on the context to 'augment' the compiled XPath expres
 The XPath class has the functions: valueOf(), numberVaueOf(), and booleanValueOf(). These functions relate to the fact that XPath expressions can return values of these types.
 But, the XPath-way to do funtions like this would be to use the appropriate XPath function: string(), number(), or boolean(). These JDOM XPath methods are just 'sugar functions' that closely resemble functionality that is built in to the Jaxen library only.
 
-In a generic-typed world, it makes sense to remove these functions and replace them with appropriately typed generic functions. Additionally, XPath 2.0 has a multitude of trturn types, not just String, Double, and Boolean.
+In a generic-typed world, it makes sense to remove these functions and replace them with appropriately typed generic functions. Additionally, XPath 2.0 has a multitude of return types, not just String, Double, and Boolean.
 
 ### Serialization:
 
 JDOM XPath claims to be serializable, but, the code only serializes the expression, not the namespaces and not the variables. It does not even serialize the factory class used to create the XPath.
 
-Since the Variables are not possible to serialize properly (because we have no idea of what Object values are set, or whtether they are serializable), it is not possible to effectively serialize the XPath itself.
+Since the Variables are not possible to serialize properly (because we have no idea of what Object values are set, or whether they are serializable), it is not possible to effectively serialize the XPath itself.
 
 As a result, the serialization is very broken.
 
@@ -59,7 +59,7 @@ JDOM2 replaces XPath with: XPathFactory, XPathExpression, XPathBuilder, and XPat
 
 An XPathFactory instance is the user-facing API to a specific implementation of an XPath library. For example there is a Jaxen-specific XPathFactory.
 
-XPathFactory provides static mecthods to access a default XPath library (instance()), and also provides a static means to create instances of non-default XPath library implementations (newInstance(factory-name)).
+XPathFactory provides static methods to access a default XPath library (instance()), and also provides a static means to create instances of non-default XPath library implementations (newInstance(factory-name)).
 
 The factory is then used to compile XPathExpression instances.
 
@@ -69,17 +69,15 @@ This is the new core concept of an XPath in JDOM2. The XPathExpression is evalua
 
 XPathExpression is generically typed. It only returns content that matches it's generic type. The generic type is set by creating the XPathExpression with an appropriately typed Filter.
 
-This generic typing imposes behaviour on XPathExpression that 'goes beyond' what regular XPath libraries do. For example, the XPathExpression "//node()" returns every node in the document.
+This generic typing imposes behaviour on XPathExpression that 'goes beyond' what regular XPath libraries do. For example, the XPathExpression "//node()" returns every node in the document. If this were used as the expression for an XPathExpression&lt;Element&gt; then the result would only contain the Elements. If you want to get everything back then you should use a pass-through filter, but that can return only Object generic types (XPathExpression&lt;Object&gt;).
 
-If this were used as the expression for an XPathExpression<Element> then the result would only contain the Elements. If you want to get everything back then you should use a pass-through filter, but that can return only Object generic types.
+This additional level of filtering of XPath results is bound to raise issues when the results people get from a query is inconsistent with expectations. People will wonder whether the XPath expression never selected the content, or whether the Filter is removing selected content.
 
-This additional level of filtering of XPath results is bound to raise issues when the results people get from a query is inconsisitent with expectations. People will wonder whether the XPath expression never selected the content, or whether the Filter is removing selected content.
-
-The role of the XPAthDiagnostic class is to allow the user to access what the XPath result data in both its raw and its filtered state. Thus allowing the (relatively) easy debugging of where data is filtered.
+The role of the XPathDiagnostic class is to allow the user to access what the XPath result data in both its raw and its filtered state. Thus allowing the (relatively) easy debugging of where data is filtered.
 
 ### XPathBuilder
 
-Finally, compiling an XPathExpression requires the simultaneous availablility of the core expression, its namespace context, its variable context, and the Filter. These items may be cumbersome and bulky.
+Finally, compiling an XPathExpression requires the simultaneous availability of the core expression, its namespace context, its variable context, and the Filter. These items may be cumbersome and bulky.
 
 The XPathBuilder allows for the management of this information in intermediate stage, allowing the namespace and variable contexts to be built up. When the information is all accumulated in the XPathBuilder you can submit the builder to an XPathFactory to be compiled.
 
@@ -98,6 +96,7 @@ JDOM2 XPaths are very different from JDOM 1.x. The JDOM2 XPath API:
 
 1. always compiles expressions before evaluating them
 1. is never serializable
+1. You need to declare all the referenced Namespaces when you compile the expression, not when you evaluate it.
 1. is not 'sensitive' to the namespaces on the context node at evaluation time
 1. throws IllegalArgumentException, IllegalStateException, and NullPointerException, and never throws JDOMException.
 1. is able to have multiple XPath back-end implementations operating simultaneously.
@@ -107,7 +106,7 @@ JDOM2 XPaths are very different from JDOM 1.x. The JDOM2 XPath API:
 
 Because such a large change has happened it becomes difficult to maintain compatibility with JDOM 1.x. There are some options, but it seems simplest to just deprecate the old JDOM 1.x XPath class, and to have the new JDOM2 API alongside the old API. This may lead to some confusion with people seeing the XPath class, and thinking it is still useful, but the deprecation message should make that unlikely.
 
-To maintian as much compatibility as possible though, the 'old' XPath class has been left substantially unchanged from the JDOM 1.x version. It does not support generics, and in fact it sufferes from all the problems itemised at the top of this page. Please do not use the XPath class in any JDOM2-enabled code. The new API should be much easier to use.
+To maintain as much compatibility as possible though, the 'old' XPath class has been left substantially unchanged from the JDOM 1.x version. It does not support generics, and in fact it suffers from all the problems itemised at the top of this page. Please do not use the XPath class in any JDOM2-enabled code. The new API should be much easier to use.
 
 The deprecated XPath still uses (by default) Jaxen in the back-end, but it no longer uses the 'interface layer' embedded in the Jaxen library, instead it implements a replacement interface layer in JDOM. The new interface layer allows for the build process to be simpler (removes the circular compile dependency). Additionally, the current JDOM layer in JAXEN only supports `org.jdom.*` classes, not `org.jdom2.*`.
 
