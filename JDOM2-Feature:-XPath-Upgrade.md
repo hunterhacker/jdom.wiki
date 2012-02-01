@@ -102,6 +102,30 @@ JDOM2 XPaths are very different from JDOM 1.x. The JDOM2 XPath API:
 1. is able to have multiple XPath back-end implementations operating simultaneously.
 1. it is able to support XPath2.0 libraries because it only uses the most simple functional entry points. Any special variable and return values can be easily handled with appropriae filtering on the results.
 
+## Example - Simple values
+
+Note how the return type is Element, not Object:
+
+```java
+XPathExpression<Element> xpath =
+    XPathFactory.instance().compile("/path/to/node", Filters.element());
+Element emt = xpath.evaluateFirst(document);
+if (emt != null) {
+    System.out.println("XPath has result: " + emt.getName());
+}
+```
+
+## Example - List results.
+
+```java
+XPathExpression<Element> xpath =
+    XPathFactory.instance().compile("/path/to/node", Filters.element());
+List<Element> elements = xpath.evaluate(document);
+for (Element emt : elements) {
+    System.out.println("XPath has result: " + emt.getName());
+}
+```
+
 # JDOM 1.x Compatibility
 
 Because such a large change has happened it becomes difficult to maintain compatibility with JDOM 1.x. There are some options, but it seems simplest to just deprecate the old JDOM 1.x XPath class, and to have the new JDOM2 API alongside the old API. This may lead to some confusion with people seeing the XPath class, and thinking it is still useful, but the deprecation message should make that unlikely.
