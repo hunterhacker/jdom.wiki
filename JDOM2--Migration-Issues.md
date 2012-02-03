@@ -99,3 +99,4 @@ These issues are more complicated to describe, and harder to fix. If you subclas
 1. [SAXBuilder](./JDOM2-Feature:-SAX-Parsing-Updates)
 1. [XPath](./JDOM2-Feature:-XPath-Upgrade)
 1. [Filter](./JDOM2-Feature:-Extended-Filter) 
+1. [XMLOutputter](./JDOM2-Feature:-Outputter-Updates)
