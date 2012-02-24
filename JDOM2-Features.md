@@ -24,6 +24,7 @@ In addition to this obvious change, there are a lot of other changes.
 * [End-of-line Sequence](./JDOM2-Feature:-End-Of-Line-Termination)
 * [JDOMConstants](./JDOM2-Feature:-JDOMConstants)
 * [Element.sort*(Comparator<...>)](./JDOM2-Feature:-Element.sort*%28Comparator%29)
+* [Reduced Memory Footprint](./JDOM2-Feature:-Reduced-Memory-Footprint)
 
 
 In addition to the major extensions and features above a number of other notable changes have been made too.
