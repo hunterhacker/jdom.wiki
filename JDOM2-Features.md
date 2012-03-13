@@ -25,6 +25,7 @@ In addition to this obvious change, there are a lot of other changes.
 * [JDOMConstants](./JDOM2-Feature:-JDOMConstants)
 * [Element.sort*(Comparator<...>)](./JDOM2-Feature:-Element.sort*%28Comparator%29)
 * [Reduced Memory Footprint](./JDOM2-Feature:-Reduced-Memory-Footprint)
+* [Specified Attributes](./JDOM2-Feature:-Attribute-Specified)
 
 
 In addition to the major extensions and features above a number of other notable changes have been made too.
