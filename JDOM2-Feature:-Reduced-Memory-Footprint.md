@@ -1,4 +1,4 @@
-Small changes have ben made to reduce the amount of memory required to load a JDOM document in to memory. Additionally, a special JDOMFactory instance, the SlimJDOMFactory, has been created to enable further memory reductions.
+Small changes have been made to reduce the amount of memory required to load a JDOM document in to memory. Additionally, a special JDOMFactory instance, the SlimJDOMFactory, has been created to enable further memory reductions.
 
 The major changes are:
 
