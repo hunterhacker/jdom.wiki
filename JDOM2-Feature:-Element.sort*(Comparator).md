@@ -9,6 +9,7 @@ JDOM2 has re-implemented the sort algorithm directly in to the Element class, an
 * ```Element.sortContent(Comparator<? super Content>)``` - sorts all the child content (mirrors Element.getContent() )
 * ```Element.sortChildren(Comparator<? super Element>)``` - sorts all the child Element content (mirrors Element.getChildren() )
 * ```Element.sortContent(Filter<E>, Comparator<? super E>)``` - sorts just the child content that matches the Filter (mirrors Element.getContent(Filter<E>) )
+* ```Element.sortAttributes(Comparator<? super Attribute>)``` - sorts the Attributes of the Element
 
 The sorting algorithm is customized to match the rules for JDOM, and in particular special attention should be paid to the following:
 
