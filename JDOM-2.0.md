@@ -61,6 +61,7 @@ JDOM 2.0 information is a little scattered in the github site. These wiki pages 
 
 Here are the references to the major JDOM 2.0 web-based resources.
 
+* [JDOM 2.0 Primer](./JDOM2:-A-Primer) - Getting started with JDOM2
 * [JDOM 2.0 Dependencies and Supported Versions](./JDOM2:-Dependencies-and-Supported-Versions) - JDOM2 limitations and requirements.
 * [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
