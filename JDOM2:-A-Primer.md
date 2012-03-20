@@ -141,6 +141,7 @@ Now, we output that XML to the screen:
 and we get:
 
 ```
+<?xml version="1.0" encoding="UTF-8"?>
 <root><child>kid</child></root>
 ```
 
@@ -154,6 +155,7 @@ If we want to change the indenting of that document, we can use a 'pretty' forma
 and we get:
 
 ```
+<?xml version="1.0" encoding="UTF-8"?>
 <root>
   <child>kid</child>
 </root>
