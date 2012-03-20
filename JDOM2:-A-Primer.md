@@ -1,0 +1,167 @@
+What can you do with JDOM2? Manipulating XML can be done for many reasons, but almost all cases rely on a traditional input/manipulate/output concept. This page describes the most common things you may want to do with XML, and describes how JDOM can help.
+
+## Input
+
+You have a file you want the XML from. You just want to load up the XML without validating the content.
+
+```java
+  File file = new File("path/to/file.xml");
+  SAXBuilder sax = new SAXBuilder();
+  Document doc = sax.build(file);
+```
+
+The SAXBuilder has a build(String) method which assumes that the String value is a URL reference. The above example could thus be simplified to:
+
+```java
+  SAXBuilder sax = new SAXBuilder();
+  Document doc = sax.build("path/to/file.xml");
+```
+
+What if the source XML is in a web-based location?
+
+```java
+  // parse the JDOM build.xml file
+  SAXBuilder sax = new SAXBuilder();
+  Document doc = sax.build(new URL("https://raw.github.com/hunterhacker/jdom/master/build.xml"));
+```
+
+What if you have a String that contains XML (instead of being a reference to some XML).
+
+```java
+  String myxml = "<root>mytext</root>";
+  SAXBuilder sax = new SAXBuilder();
+  Document doc = sax.build(new StringReader(myxml));
+```
+
+### What about Validation?
+
+If the XML has an Embedded DocType reference you want to validate against, then specify the SAXBuilder to validate using the DTD.
+
+```java
+  File file = new File("path/to/file.xml");
+  SAXBuilder sax = new SAXBuilder(XMLReaders.DTDVALIDATING);
+  Document doc = sax.build(file);
+```
+
+If the document has XSD Schema validating specifications then you can enable the 'simple' Schema validating code:
+
+```java
+  File file = new File("path/to/file.xml");
+  SAXBuilder sax = new SAXBuilder(XMLReaders.XSDVALIDATING);
+  Document doc = sax.build(file);
+```
+
+## Processing
+
+Processing JDOM Content is easy. Even starting from Scratch.
+
+### Creating Content
+
+What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the Java source files from "./src" to "./classes"
+
+We want the output to look like:
+
+```
+<project default="compile">
+  <target name="compile">
+    <mkdir dir="./classes" />
+    <javac srcdir="./src" destdir="./classes" includes="**/*.java" />
+  </target>
+</project>
+```
+
+We can build the JDOM content with.....
+
+```java
+Element mkdir = new Element("mkdir");
+mkdir.setAttribute("dir","./classes");
+
+Element javac = new Element("javac");
+javac.setAttribute("srcdir", "./src");
+javac.setAttribute("destdir", "./classes");
+javac.setAttribute("includes", "**/*.java");
+
+Element compile = new Element("target");
+compile.setAttribute("name","compile");
+compile.addContent(mkdirs);
+compile.addContent(javac);
+
+Element project = new Element("project");
+project.setAttribute("default", "compile");
+project.addContent(compile);
+
+Document antbuild = new Document(project);
+```
+
+### Querying Content
+
+Using the same build example we have above, what if we wanted to get a list of the ant 'targets', and print their names?
+
+```java
+Element root = antbuild.getRootElement();
+for (Element target : root.getChildren("target")) {
+  System.out.println("We have target " + target.getAttributeValue("name"));
+}
+```
+
+We could do the same thing using an XPath query:
+
+```java
+XPathExpression xp = XPathFactory.instance().compile("//target/@name", Filters.attribute());
+for (Attribute att : xp.evaluate(antbuild)) {
+  System.out.println("We have target " + att.getValue());
+}
+```
+
+## Output
+
+JDOM supports output to a number of different targets. JDOM content can be output in a 'text' document to OutputStreams and Writers. Additionally, it can be converted to DOM nodes, and similarly it can be used as a source of SAX, and StAX events (streams).
+
+Not only do you have a large number of output formats, but you can control what the XML content on that output will look like.
+
+You choose the type of output by selecting the appropriate 'Outputter', and you choose what the output should look like by configuring an appropriate Format.
+
+For example, if you have the input XML (in a String object) ```<root><child>kid</child></root>```
+
+First, we parse that input to a JDOM Document:
+
+```java
+  String myxml = "<root><child>kid</child></root>";
+  SAXBuilder sb = new SAXBuilder();
+  Document doc = sb.build(new StringReader(myxml));
+```
+
+Now, we output that XML to the screen:
+
+```java
+  XMLOutputter xout = new XMLOutputter();
+  xout.output(doc, System.out);
+```
+
+and we get:
+
+```
+<root><child>kid</child></root>
+```
+
+If we want to change the indenting of that document, we can use a 'pretty' format.
+
+```java
+  XMLOutputter xout = new XMLOutputter(Format.getPrettyFormat());
+  xout.output(doc, System.out);
+```
+
+and we get:
+
+```
+<root>
+  <child>kid</child>
+</root>
+```
+
+What if we wanted to convert our JDOM Document to a DOM Document...
+
+```java
+  DOMOutputter dout = new DOMOutputter(Format.getPrettyFormat());
+  org.w3c.dom.Document domdoc = dout.output(doc);
+```
