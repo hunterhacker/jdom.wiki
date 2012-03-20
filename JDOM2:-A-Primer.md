@@ -83,7 +83,7 @@ javac.setAttribute("includes", "**/*.java");
 
 Element compile = new Element("target");
 compile.setAttribute("name","compile");
-compile.addContent(mkdirs);
+compile.addContent(mkdir);
 compile.addContent(javac);
 
 Element project = new Element("project");
