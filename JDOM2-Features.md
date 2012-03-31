@@ -10,22 +10,22 @@ This change is guaranteed to break all compatibility with JDOM1. The decision wa
 
 In addition to this obvious change, there are a lot of other changes.
 
-* [Generics](./JDOM2\-Feature\-Generics)
-* [Namespaces In Scope](./JDOM2\-Feature\-Namespaces\-In\-Scope)
-* [Collections (and Iterators)](./JDOM2\-Feature\-Collections)
-* [XPath Upgrade](./JDOM2\-Feature\-XPath\-Upgrade)
-* [Extended Filter Interface](./JDOM2\-Feature\-Extended\-Filter)
-* [Content.CType](./JDOM2\-Feature\-Content\.CType)
-* [AttributeType Enumeration](./JDOM2\-Feature\-AttributeType\-Enumeration)
-* [SAX Parsing Updates](./JDOM2\-Feature\-SAX\-Parsing\-Updates)
-* [StAX Support](./JDOM2\-Feature\-StAX\-Support)
-* <del>[Attribute is Content](./JDOM2\-Feature\-Attribute\-is\-Content)</del>
-* [Outputter Updates](./JDOM2\-Feature\-Outputter\-Updates)
-* [End-of-line Sequence](./JDOM2\-Feature\-End\-Of\-Line\-Termination)
-* [JDOMConstants](./JDOM2\-Feature\-JDOMConstants)
+* [Generics](./JDOM2-Feature-Generics)
+* [Namespaces In Scope](./JDOM2-Feature-Namespaces-In-Scope)
+* [Collections (and Iterators)](./JDOM2-Feature-Collections)
+* [XPath Upgrade](./JDOM2-Feature-XPath-Upgrade)
+* [Extended Filter Interface](./JDOM2-Feature-Extended-Filter)
+* [Content.CType](./JDOM2-Feature-Content\.CType)
+* [AttributeType Enumeration](./JDOM2-Feature-AttributeType-Enumeration)
+* [SAX Parsing Updates](./JDOM2/Features/SAX-Parsing-Updates)
+* [StAX Support](./JDOM2-Feature-StAX-Support)
+* <del>[Attribute is Content](./JDOM2/Features/Attribute-is-Content)</del>
+* [Outputter Updates](./JDOM2-Feature-Outputter-Updates)
+* [End-of-line Sequence](./JDOM2-Feature-End-Of-Line-Termination)
+* [JDOMConstants](./JDOM2-Feature-JDOMConstants)
 * [Element.sort*(Comparator<...>)](./JDOM2-Feature-Element.sort_Comparator)
-* [Reduced Memory Footprint](./JDOM2\-Feature\-Reduced\-Memory\-Footprint)
-* [Specified Attributes](./JDOM2\-Feature\-Attribute\-Specified)
+* [Reduced Memory Footprint](./JDOM2/Features/Reduced-Memory-Footprint)
+* [Specified Attributes](./JDOM2-Feature-Attribute-Specified)
 
 
 In addition to the major extensions and features above a number of other notable changes have been made too.
