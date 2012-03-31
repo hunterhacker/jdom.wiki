@@ -6,7 +6,7 @@ JDOM 2.0 adds support for Java 5 with features like generics:
 
 * [JDOM 2.0 Main Page](https://github.com/hunterhacker/jdom/wiki/JDOM-2.0).
 * [JDOM 2.0 Features](https://github.com/hunterhacker/jdom/wiki/JDOM2-Features).
-* [JDOM 2.0 Migration](https://github.com/hunterhacker/jdom/wiki/JDOM2--Migration-Issues).
+* [JDOM 2.0 Migration](https://github.com/hunterhacker/jdom/wiki/JDOM2\-Migration\-Issues).
 
 
 ### JDOM 1.1.2 is available

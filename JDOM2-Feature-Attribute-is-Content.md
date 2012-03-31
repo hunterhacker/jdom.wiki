@@ -2,7 +2,7 @@
 > 
 > The added complexity in the Content-Handling to do the Element.addContent() type functions correctly is an unnecessary overhead, and there is no real circumstance where Attribute-being-a-Content is actually useful. The original motivation to implement this was to support simpler XPath queries where all the returned data from an XPath expresion is Content, but that is still not possible because XPath can return String, Double, and Boolean anyway.
 > 
-> Attribute is now treated in the same way as it always has been in JDOM: it's own structure. One change coming from the Attribute-is-content concept was that Attributes had 'Namespaces In Scope'. Check out the details of the [Namespaces In Scope](./JDOM2-Feature:-Namespaces-In-Scope) feature because Attribute now also implements the NamespaceAware interface to compensate for losing that functionality that it inherited from Content.
+> Attribute is now treated in the same way as it always has been in JDOM: it's own structure. One change coming from the Attribute-is-content concept was that Attributes had 'Namespaces In Scope'. Check out the details of the [Namespaces In Scope](./JDOM2\-Feature\-Namespaces\-In\-Scope) feature because Attribute now also implements the NamespaceAware interface to compensate for losing that functionality that it inherited from Content.
 
 ***
 

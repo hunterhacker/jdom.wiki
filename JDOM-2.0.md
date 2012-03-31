@@ -2,7 +2,7 @@ This page describes the effort toward a JDOM 2.0 and provides an entry point for
 
 # JDOM 2.0 Motivation
 
-The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics (note JDOM officially supports Java6 and up though - see the [Java Dependencies/Versions page](./JDOM2:-Dependencies-and-Supported-Versions)).  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.  Yes there's downsides (<http://markmail.org/message/avsyrgfii7z3u6m5>) but it's probably worth it.
+The purpose of JDOM 2.0 is to make use of features introduced in Java 5, such as generics (note JDOM officially supports Java6 and up though - see the [Java Dependencies/Versions page](./JDOM2\-Dependencies\-and\-Supported\-Versions)).  Unfortunately the generics changes will break binary backward compatibility so we're moving to a new version as well as a new package name: org.jdom2.  People who want to use the JDOM 1.1.x branch can continue to do so, but people who want the modern features can use JDOM 2.0.  The same program can even mix and match.  Yes there's downsides (<http://markmail.org/message/avsyrgfii7z3u6m5>) but it's probably worth it.
 
 How much backward compatibility will we break?  Only what's necessary.  We may maintain source code compatibility so all a programmer will need to do is update their package imports and recompile their project.  But if we decide as a group that some changes are so advantageous they're worth requiring code edits, we'll do it.
 
@@ -43,7 +43,7 @@ People who have volunteered to be heavily involved in the project:
 0. Fix the test case that's currently failing (test_TCM__void_setExpandEntities_boolean) DONE - this was pobably not broken. Probably because I used JUnit 4 when I reported the failure.
 0. Upgrade the JUnit libraries and tests - DONE All tests using JUnit4 structures now.
 0. Use [Emma](http://emma.sourceforge.net/) to build up the JUnit test cases to get much better coverage of the junit tests on JDOM (currently have only got 40% coverage of the org.junit code from the JUnit test cases....). Fix any issues that arise in untested code. DONE - Using [Cobertura](http://cobertura.sourceforge.net/) instead of Emma
-0. Modify the core code and the test harness together to implement the changes - document what changes are made so that we can get a list of [rules for migration from JDOM 1 to JDOM 2](./JDOM2--Migration-Issues).  IN PROGRESS
+0. Modify the core code and the test harness together to implement the changes - document what changes are made so that we can get a list of [rules for migration from JDOM 1 to JDOM 2](./JDOM2\-Migration\-Issues).  IN PROGRESS
 0. Confirm any deviations from 'compatibility' with the jdom-interest list to ensure that all changes are reasonable. IN PROGRESS
 0. Complete the migration, ensure all JavaDoc is complete. All Tests are run, and code test coverage is 'complete'. IN PROGRESS but constantly updated for each snapshot see [the JDOM 2.0 links](#links)
 
@@ -61,14 +61,14 @@ JDOM 2.0 information is a little scattered in the github site. These wiki pages 
 
 Here are the references to the major JDOM 2.0 web-based resources.
 
-* [JDOM 2.0 Primer](./JDOM2:-A-Primer) - Getting started with JDOM2
-* [JDOM 2.0 Dependencies and Supported Versions](./JDOM2:-Dependencies-and-Supported-Versions) - JDOM2 limitations and requirements.
+* [JDOM 2.0 Primer](./JDOM2\-A\-Primer) - Getting started with JDOM2
+* [JDOM 2.0 Dependencies and Supported Versions](./JDOM2\-Dependencies\-and\-Supported\-Versions) - JDOM2 limitations and requirements.
 * [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
-* [JDOM 1.x to JDOM 2.0 Migration Guide](./JDOM2--Migration-Issues)
+* [JDOM 1.x to JDOM 2.0 Migration Guide](./JDOM2\-Migration\-Issues)
 * [JDOM 2.0 API Documentation](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 JUnit Report](http://hunterhacker.github.com/jdom/jdom2/junit.report/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Code Coverage Report](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) - revised to match the most recent posted snapshot download
 * [JDOM 2.0 Performance Report](http://hunterhacker.github.com/jdom/jdom2/performance.html) - Occasionally updated.
-* [JDOM 2.0 on Java5](./JDOM2:-Using-Java5) - issues, limitations, and workarounds.
+* [JDOM 2.0 on Java5](./JDOM2\-Using\-Java5) - issues, limitations, and workarounds.
 

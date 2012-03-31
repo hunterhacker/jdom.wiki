@@ -63,7 +63,7 @@ Thus, there is the small possiblility that you may encounter different exception
 
 ### AttributeType
 
-The AttributeType enumeration is [new in JDOM2](./JDOM2-Feature:-AttributeType-Enumeration). In most cases JDOM users never pay attention to the Attribute Type (ID, CDATA, NMTOKEN, etc.). In the rare case where the user does track the Attribute Type, it has been tracked using the constants in Attribute. For example, if you need to [create a particular Typed Attribute](http://jdom.org/docs/apidocs/org/jdom/Attribute.html#Attribute%28java.lang.String,%20java.lang.String,%20int%29) in JDOM 1.x:
+The AttributeType enumeration is [new in JDOM2](./JDOM2\-Feature\-AttributeType\-Enumeration). In most cases JDOM users never pay attention to the Attribute Type (ID, CDATA, NMTOKEN, etc.). In the rare case where the user does track the Attribute Type, it has been tracked using the constants in Attribute. For example, if you need to [create a particular Typed Attribute](http://jdom.org/docs/apidocs/org/jdom/Attribute.html#Attribute%28java.lang.String,%20java.lang.String,%20int%29) in JDOM 1.x:
 
 ```java
 // JDOM 1.x example
@@ -96,7 +96,7 @@ This should be a very rare instance where this happens, and the fix is simple - 
 
 These issues are more complicated to describe, and harder to fix. If you subclass though, you should already have a good understanding of JDOM internals. So, here's just a list of the subclassing API's that have changed in JDOM2, and will impact your subclass code:
 
-1. [SAXBuilder](./JDOM2-Feature:-SAX-Parsing-Updates)
-1. [XPath](./JDOM2-Feature:-XPath-Upgrade)
-1. [Filter](./JDOM2-Feature:-Extended-Filter) 
-1. [XMLOutputter](./JDOM2-Feature:-Outputter-Updates)
+1. [SAXBuilder](./JDOM2\-Feature\-SAX\-Parsing\-Updates)
+1. [XPath](./JDOM2\-Feature\-XPath\-Upgrade)
+1. [Filter](./JDOM2\-Feature\-Extended\-Filter) 
+1. [XMLOutputter](./JDOM2\-Feature\-Outputter\-Updates)

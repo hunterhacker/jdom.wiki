@@ -1,4 +1,4 @@
-Please see the [JDOM2 Supported Versions page](./JDOM2:-Dependencies-and-Supported-Versions) for a statement about Java supported versions.
+Please see the [JDOM2 Supported Versions page](./JDOM2\-Dependencies\-and\-Supported\-Versions) for a statement about Java supported versions.
 
 It is likely that JDOM2 will run fine for almost everyone as-is on Java5. There are a limited number of places where you may encounter problems. In summary, they are: StAX support, and very complicated XSD schemas which contain xmllink references.
 
