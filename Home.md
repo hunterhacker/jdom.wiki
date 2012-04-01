@@ -1,19 +1,20 @@
-JDOM provides a complete, Java-based solution for accessing, manipulating, and outputting XML data from Java code.
+JDOM provides a complete, Java-based solution for accessing, manipulating,
+and outputting XML data from Java code.
 
-### JDOM 2.0 is currently under development
+Have a look in the right margin of this, and other wiki pages for an index in to the most
+important wiki pages.
 
-JDOM 2.0 adds support for Java 5 with features like generics:
+### JDOM 2.x is currently under development
 
-* [JDOM 2.0 Main Page](https://github.com/hunterhacker/jdom/wiki/JDOM-2.0).
-* [JDOM 2.0 Features](https://github.com/hunterhacker/jdom/wiki/JDOM2-Features).
-* [JDOM 2.0 Migration](https://github.com/hunterhacker/jdom/wiki/JDOM2\-Migration\-Issues).
+JDOM 2.0.0 adds support for a [[number of new features|JDOM2-Features]].
+An introduction to JDOM 2 is [[available as a 'Primer'|JDOM2-A-Primer]]
 
 
-### JDOM 1.1.2 is available
+### JDOM 1.1.3 is available
 
-This is a recommended upgrade for anyone still using JDOM 1 versions. This release includes an important Namespace synchronization bug fix, a new SAXBuilder flag for faster parsing, an updated Jaxen library, new support for Unicode surrogate pairs, and support for the Android Dalvik VM. We're operating in maintenance mode and don't anticipate a major revision unless something changes in the XML landscape. Simple is beautiful.
+This is a recommended upgrade for anyone still using JDOM 1 versions.
 
-[Download JDOM 1.1.2](http://jdom.org/dist/binary/). 
+[Download JDOM 1.1.3](http://jdom.org/dist/binary/). 
 
 
 ### For More Information
