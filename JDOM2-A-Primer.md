@@ -1,4 +1,6 @@
-What can you do with JDOM2? Manipulating XML can be done for many reasons, but almost all cases rely on a traditional input/manipulate/output concept. This page describes the most common things you may want to do with XML, and describes how JDOM can help.
+What can you do with JDOM2? Manipulating XML can be done for many reasons, but almost all cases rely
+on a traditional input/manipulate/output concept. This page describes the most common things you may
+want to do with XML, and describes how JDOM can help.
 
 ## Input
 
@@ -10,7 +12,8 @@ You have a file you want the XML from. You just want to load up the XML without 
   Document doc = sax.build(file);
 ```
 
-The SAXBuilder has a build(String) method which assumes that the String value is a URL reference. The above example could thus be simplified to:
+The SAXBuilder has a build(String) method which assumes that the String value is a URL reference.
+Since file paths are also valid URI's, the above example could thus be simplified to:
 
 ```java
   SAXBuilder sax = new SAXBuilder();
@@ -35,7 +38,8 @@ What if you have a String that contains XML (instead of being a reference to som
 
 ### What about Validation?
 
-If the XML has an Embedded DocType reference you want to validate against, then specify the SAXBuilder to validate using the DTD.
+If the XML has an Embedded DocType reference you want to validate against, then specify that the
+SAXBuilder should validate using the DTD.
 
 ```java
   File file = new File("path/to/file.xml");
@@ -43,7 +47,8 @@ If the XML has an Embedded DocType reference you want to validate against, then 
   Document doc = sax.build(file);
 ```
 
-If the document has XSD Schema validating specifications then you can enable the 'simple' Schema validating code:
+If the document has XSD Schema validating specifications then you can enable the 'simple' Schema
+validating code:
 
 ```java
   File file = new File("path/to/file.xml");
@@ -55,9 +60,10 @@ If the document has XSD Schema validating specifications then you can enable the
 
 Processing JDOM Content is easy. Even starting from Scratch.
 
-### Creating Content
+### Creating New Content
 
-What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the Java source files from "./src" to "./classes"
+What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the
+Java source files from "./src" to "./classes"
 
 We want the output to look like:
 
@@ -93,9 +99,38 @@ project.addContent(compile);
 Document antbuild = new Document(project);
 ```
 
+### The JDOM Tree
+
+JDOM maintains a strict parent-child type relationship. Parent-type JDOM instances (Parent) have
+methods to access their Content, and Child-type JDOM instances (Content) have methods to access
+their Parent. If a Content instance has a null parent it is said to be 'detached'.
+
+You add Content to a Parent instance by using the `addContent(*)` methods as well as a number of
+other convenient mechanisms. The `addContent(Content)` mechanism can be seen in the build.xml
+example above. Content can be attached to only one Parent at any one time, but it is quite
+legitimate, and common, to detach some Content from one place, and re-attach it at another.
+
+Elements and Documents are Parent instances. Elements are also Content. Text, CDATA, EntityRef,
+ProcessingInstruction, Comment, and DocType are Content only.
+
+JDOM exposes the parent-child nature of the tree using a number of different mechanisms:
+
+- Parent instances have the `addContent(*)` methods
+- Parent instances have the `removeContent(*)` methods
+- Parent instances have the `getContentSize()` and `getContent(int)` methods
+- Parent instances have the `getContent()` and `getContent(Filter)` methods which return 'live'
+  Lists of the Parent's Content  
+    - modifications (adding, removing, setting) to the List are reflected immediately in the Parent
+    - modifications (adding, removing) to the Parent are reflected immediately in all Lists
+- Content instances have the `getParent()`, `getParentElement()` and `getDocument()` methods.
+- Content instances have the `detach()` method which removes that instance from its Parent.
+
+
+
 ### Querying Content
 
-Using the same build example we have above, what if we wanted to get a list of the ant 'targets', and print their names?
+Using the same build example we have above, what if we wanted to get a list of the ant 'targets',
+and print their names?
 
 ```java
 Element root = antbuild.getRootElement();
@@ -112,6 +147,7 @@ for (Attribute att : xp.evaluate(antbuild)) {
   System.out.println("We have target " + att.getValue());
 }
 ```
+
 
 ## Output
 
