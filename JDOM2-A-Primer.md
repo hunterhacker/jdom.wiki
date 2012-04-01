@@ -25,7 +25,9 @@ What if the source XML is in a web-based location?
 ```java
   // parse the JDOM build.xml file
   SAXBuilder sax = new SAXBuilder();
-  Document doc = sax.build(new URL("https://raw.github.com/hunterhacker/jdom/master/build.xml"));
+  URL url = new URL(
+        "https://raw.github.com/hunterhacker/jdom/master/build.xml");
+  Document doc = sax.build(url);
 ```
 
 What if you have a String that contains XML (instead of being a reference to some XML).
@@ -142,7 +144,8 @@ for (Element target : root.getChildren("target")) {
 We could do the same thing using an XPath query:
 
 ```java
-XPathExpression xp = XPathFactory.instance().compile("//target/@name", Filters.attribute());
+XPathFactory xpfac = XPathFactory.instance();
+XPathExpression xp = xpfac.compile("//target/@name", Filters.attribute());
 for (Attribute att : xp.evaluate(antbuild)) {
   System.out.println("We have target " + att.getValue());
 }
