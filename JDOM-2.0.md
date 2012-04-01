@@ -72,9 +72,7 @@ People who have volunteered to be heavily involved in the project:
 
 # JDOM 2.0 Status
 
-JDOM2.0 is close to a 'beta' release. Probably a 'Christmas' release, prior to 2012. As 'beta' code goes, the JDOM2 code is very stable. A comprehensive JUnit test suite was built on JDOM 1.x, and this harness was then used to ensure stability in the JDOM2.0 development process. We can say, with a high level of confidence, that JDOM 2.0 (even the beta version) will be as stable, perhaps even more stable than JDOM 1.0 since it has a number of bug fixes not available in JDOM 1.x
-
-JDOM 2.0 has got to the point where regular snapshots are being released. All JDOM 2.0 snapshots are availablke on the github [Downloads](https://github.com/hunterhacker/jdom/downloads) page. See the JDOM 2.0 Snapshots wiki page for the details on the snapshots.
+JDOM 2.0 is ready to release. Easter 2012.
 
 There are currently only smallish features that are outstanding on JDOM 2.0. The big features have been completed. See the [issue tracker](https://github.com/hunterhacker/jdom/issues?sort=created&direction=desc&state=open&page=1) for what's outstanding.
 
@@ -82,7 +80,7 @@ There are currently only smallish features that are outstanding on JDOM 2.0. The
 
 JDOM 2.0 information is a little scattered in the github site. These wiki pages are used for tracking some of the major features and non-javadoc documentation. The GitHub Downloads page is used to provide development snapshot downloads. The Github web-pages are used to supply HTML-based content, including the JavaDoc, Performance, JUnit, and Coverage reports.
 
-Here are the references to the major JDOM 2.0 web-based resources.
+Here are the references to the major JDOM 2.0 web-based resources. Some of these are duplicated in the 'sidebar' on all the GitHub JDOM wiki pages:
 
 * [JDOM 2.0 Primer](./JDOM2\-A\-Primer) - Getting started with JDOM2
 * [JDOM 2.0 Dependencies and Supported Versions](./JDOM2\-Dependencies\-and\-Supported\-Versions) - JDOM2 limitations and requirements.
