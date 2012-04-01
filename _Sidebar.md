@@ -1,21 +1,22 @@
-# JDOM Links
-
 [JDOM Home](http://www.jdom.org)
 
-Stable Release  
-    - [Download](http://www.jdom.org/downloads/index.html)
-    - [JavaDoc](http://www.jdom.org/docs/apidocs/index.html)
+Stable Release
 
-Developing JDOM  
-    - [[Eclipse Setup|JDOM2-and-Eclipse]]
-    - [[Maven Notes|JDOM1.1.2-and-Maven]]
-    - [[CVS to Git|CVS-to-Git]]
-    - [[Git Branches|Source-Branches-and-JDOM2]]
+- [Download](http://www.jdom.org/downloads/index.html)
+- [JavaDoc](http://www.jdom.org/docs/apidocs/index.html)
 
-JDOM 2.x  
-    - [[Overview|JDOM-2.0]]
-    - [[Getting Started|JDOM2-A-Primer]]
-    - [[Features|JDOM2-Features]]
-    - [[JDOM 1.x to JDOM 2.x|JDOM2-Migration-Issues]]
-    - [[Dependencies|JDOM2-Dependencies-and-Supported-Versions]]
+Developing JDOM
+
+- [[Eclipse Setup|JDOM2-and-Eclipse]]
+- [[Maven Notes|JDOM1.1.2-and-Maven]]
+- [[CVS to Git|CVS-to-Git]]
+- [[Git Branches|Source-Branches-and-JDOM2]]
+
+JDOM 2.x
+
+- [[Overview|JDOM-2.0]]
+- [[Getting Started|JDOM2-A-Primer]]
+- [[Features|JDOM2-Features]]
+- [[JDOM 1.x to JDOM 2.x|JDOM2-Migration-Issues]]
+- [[Dependencies|JDOM2-Dependencies-and-Supported-Versions]]
 
