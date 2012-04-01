@@ -31,7 +31,8 @@ for (CDATA cdata : rootelement.getContent(Filters.cdata()) {
 JDOM has always allowed the 'chaining' of JDOM method calls (where possible). For example:
 
 ```java
-    Element root = new Element("root").setAttribute("att","val").addContent(new Text("string"));
+    Element root = new Element("root");
+    root.setAttribute("att","val").addContent(new Text("string"));
 ```
 
 This functionality has been expanded where possible to other areas, using a common underlying API, but returning appropriate data types.
@@ -51,3 +52,4 @@ Methods impacted by this type of change are:
 * setParent()
 * clone()
 * CDATA.setText() now returns CDATA (not Text).
+* Parent.addContent(*)
