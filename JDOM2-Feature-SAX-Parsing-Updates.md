@@ -3,7 +3,7 @@ The SAX parsing process has been significantly revamped with the internals being
 1. Fix a memory-reference that was not being released when it should be (issue #52)
 1. Improve the performance of parser reuse
 1. Simplify the process of specifying SAX XMLReaders
-1. Simplify and rationalise the processes reqired for extending SAXBuilder and SAXHandler.
+1. Simplify and rationalise the processes required for extending SAXBuilder and SAXHandler.
 
 Some methods on SAXBuilder have been renamed to make the API more consistent (with the old names being deprecated, not removed). A whole new package has been created (org.jdom2.input.sax) to contain the classes now available to support the SAX parsing process.
 
