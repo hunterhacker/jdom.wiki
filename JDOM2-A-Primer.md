@@ -1,6 +1,190 @@
-What can you do with JDOM2? Manipulating XML can be done for many reasons, but almost all cases rely
-on a traditional input/manipulate/output concept. This page describes the most common things you may
-want to do with XML, and describes how JDOM can help.
+What can you do with JDOM 2.x? Manipulating XML can be done for many reasons, but almost all cases
+rely on a traditional input/manipulate/output concept. This page describes the most common things
+you may want to do with XML, and describes how JDOM can help.
+
+## Overview
+
+JDOM is an in-memory representation of an XML document. XML consists of elements (which have
+attributes), text data, 'entity' references, processing instructions, and comments. XML documents
+can also have a DocType declaration before the root element.
+
+Elements and Attributes are 'named', and the full name for an element or attribute consists of its
+'local' name, and its namespace URI. Think of these like first and last names respectively. The XML
+specification requires that Namespace URI's are identified by a 'prefix'.
+
+Finally, XML content can be contained within a Document which can hold some 'meta' data for the XML.
+
+JDOM has classes that represent each of these XML concepts: `Document`, `DocType`, `Namespace`,
+`Element`, `Attribute`, `Comment`, `ProcessingInstruction`, and `Text`.
+
+'Text' is an interesting and sometimes confusing concept in XML. It is the data that happens between
+Element tags. Officially, the normal text between tags is called 'Parsed Character Data', or PCDATA.
+In XML terms and in this context, 'Parsed' means that the characters '<', '>' and '&' are treated
+specially (they are tokens that introduce 'child' XML structures). XML allows you to designate
+portions of 'Text' to be 'unparsed' in which case, it is just 'Character Data', or CDATA. CDATA
+is just like PCDATA, except the parser will not expect 'child' XML content to be embedded in it.
+
+JDOM has the `Text` class to represent PCDATA, and it also has a subclass of `Text` called `CDATA`
+to represent those special times when the character content should not be parsed.
+
+XML Data is naturally a 'hierarchy'. The XML document can have a single child element, and that
+element can contain child content. Some of that child content could be child elements. Any child
+element could, in turn, have their own child content. This lends itself to having a natural 'tree'
+model for representing the XML hierarchy. The top element in the tree is called the 'root'.
+
+JDOM models the tree hierarchy using a Parent/Child type linkage between the XML structures. All
+structures which can contain child content (`Document` and `Element`) extend the `Parent` interface.
+All structures which can be child content extend the `Content` abstract class. 
+
+## Processing
+
+Processing JDOM Content is easy. Even starting from Scratch.
+
+### The JDOM Tree
+
+JDOM maintains a strict parent-child type relationship. Parent-type JDOM instances (`Parent`) have
+methods to access their content, and Child-type JDOM instances (`Content`) have methods to access
+their Parent. If a Content instance has a null parent it is said to be 'detached'.
+
+You add Content to a Parent instance by using the `addContent(*)` methods as well as a number of
+other convenient mechanisms. Content can be attached to only one Parent at any one time, but it is
+quite legitimate, and common, to detach some Content from one place, and re-attach it at another.
+
+Elements and Documents are Parent instances. Elements are also Content. Text, CDATA, EntityRef,
+ProcessingInstruction, Comment, and DocType are Content only.
+
+JDOM exposes the parent-child nature of the tree using a number of different mechanisms:
+
+- Parent instances have the `addContent(*)` methods
+- Parent instances have the `removeContent(*)` methods
+- Parent instances have the `getContentSize()` and `getContent(int)` methods
+- Parent instances have the `getContent()` and `getContent(Filter)` methods which return 'live'
+  Lists of the Parent's Content  
+    - modifications (adding, removing, setting) to the List are reflected immediately in the Parent
+    - modifications (adding, removing) to the Parent are reflected immediately in all Lists
+    - iterators and sub-lists are also modifiable.
+- Element instances have the `getChild(*)` and `getChildren(*)` methods. 
+- Content instances have the `getParent()`, `getParentElement()` and `getDocument()` methods.
+- Content instances have the `detach()` method which removes that instance from its Parent.
+
+### Creating New Content
+
+What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the
+Java source files from "./src" to "./classes"
+
+We want the output to look like:
+
+```
+<project default="compile">
+  <target name="compile">
+    <mkdir dir="./classes" />
+    <javac srcdir="./src" destdir="./classes" includes="**/*.java" />
+    <echo>Build Complete!</echo>
+  </target>
+</project>
+```
+
+We can build the JDOM content with.....
+
+```java
+Element mkdir = new Element("mkdir");
+mkdir.setAttribute("dir","./classes");
+
+Element javac = new Element("javac");
+javac.setAttribute("srcdir", "./src");
+javac.setAttribute("destdir", "./classes");
+javac.setAttribute("includes", "**/*.java");
+
+Element echo = new Element("echo");
+echo.setText("Build Complete!")
+
+Element compile = new Element("target");
+compile.setAttribute("name","compile");
+compile.addContent(mkdir);
+compile.addContent(javac);
+
+Element project = new Element("project");
+project.setAttribute("default", "compile");
+project.addContent(compile);
+
+Document antbuild = new Document(project);
+```
+
+The `antbuild` instance now contains a full XML tree representing the ant build.xml file.
+
+### Querying Content
+
+Using the same build example we have above, what if we wanted to get a list of the ant 'targets',
+and print their names? This example shows how you can query the Element content of a parent Element.
+In this case, it uses he getChildren(String) Method which returns all child Elements with the given
+name (as a `List<Element>`).
+
+```java
+Element root = antbuild.getRootElement();
+for (Element target : root.getChildren("target")) {
+  System.out.println("We have target " + target.getAttributeValue("name"));
+}
+```
+
+Getting attribute values is a common operation. You can see in the example above how the
+`getAttributeValue("name")` is used. The `getAttributeValue(*)` methods are special because they
+first check to see if the Attribute is defined, and only then check the attribute value. This
+makes it convenient to use. The `getAttributeValue(*)` methods are also available in a way that
+returns a special default value if the attribute was not defined on the Element. Ant build files
+allow you to set a description on the ant targets. The example build file does not set a description
+but, out code can be modified to print the description, or a meaningful message if there is none
+
+```java
+Element root = antbuild.getRootElement();
+for (Element target : root.getChildren("target")) {
+  System.out.println("Target " + target.getAttributeValue("name") +
+       " has description: " + target.getAttributeValue("description", "none"));
+}
+```
+
+Retrieving character content from an Element is also easy. In most cases, the programmer has a very
+good idea of what the XML structures is that they are accessing. In our example, we are processing
+a build.xml file. One of the items in that build is the 'echo' task. What if we wanted to get that
+text value? What if we wanted to change it to something else?
+
+```java
+Element root = antbuild.getRootElement();
+Element target = root.getChild("target"); // gets the first 'target'
+Element echo = target.getChild("echo");
+String message = echo.getText();
+System.out.prinln("echo has message: " + message):
+echo.setText("Compile Complete!");
+```
+
+Note that `getText()` gets all the character content for an Element, and also that Element's child
+elements. In the example above, we would, by coincidence, also get the same results printed to
+the output, but the XML tree would be different if we did:
+
+```java
+Element root = antbuild.getRootElement();
+String message = root.getText();
+System.out.prinln("root has message: " + message):
+root.setText("Compile Complete!");
+```
+
+If we ran the above code the output would say "root has message: Build Complete!" but the
+build.xml content would look like:
+
+```
+<project default="compile">Build Complete!</project>
+```
+ 
+All the content below root would be replaced with the new text value. Use setText() with caution.
+
+We could do the same thing using an XPath query:
+
+```java
+XPathFactory xpfac = XPathFactory.instance();
+XPathExpression xp = xpfac.compile("//target/@name", Filters.attribute());
+for (Attribute att : xp.evaluate(antbuild)) {
+  System.out.println("We have target " + att.getValue());
+}
+```
 
 ## Input
 
@@ -56,99 +240,6 @@ validating code:
   File file = new File("path/to/file.xml");
   SAXBuilder sax = new SAXBuilder(XMLReaders.XSDVALIDATING);
   Document doc = sax.build(file);
-```
-
-## Processing
-
-Processing JDOM Content is easy. Even starting from Scratch.
-
-### Creating New Content
-
-What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the
-Java source files from "./src" to "./classes"
-
-We want the output to look like:
-
-```
-<project default="compile">
-  <target name="compile">
-    <mkdir dir="./classes" />
-    <javac srcdir="./src" destdir="./classes" includes="**/*.java" />
-  </target>
-</project>
-```
-
-We can build the JDOM content with.....
-
-```java
-Element mkdir = new Element("mkdir");
-mkdir.setAttribute("dir","./classes");
-
-Element javac = new Element("javac");
-javac.setAttribute("srcdir", "./src");
-javac.setAttribute("destdir", "./classes");
-javac.setAttribute("includes", "**/*.java");
-
-Element compile = new Element("target");
-compile.setAttribute("name","compile");
-compile.addContent(mkdir);
-compile.addContent(javac);
-
-Element project = new Element("project");
-project.setAttribute("default", "compile");
-project.addContent(compile);
-
-Document antbuild = new Document(project);
-```
-
-### The JDOM Tree
-
-JDOM maintains a strict parent-child type relationship. Parent-type JDOM instances (Parent) have
-methods to access their Content, and Child-type JDOM instances (Content) have methods to access
-their Parent. If a Content instance has a null parent it is said to be 'detached'.
-
-You add Content to a Parent instance by using the `addContent(*)` methods as well as a number of
-other convenient mechanisms. The `addContent(Content)` mechanism can be seen in the build.xml
-example above. Content can be attached to only one Parent at any one time, but it is quite
-legitimate, and common, to detach some Content from one place, and re-attach it at another.
-
-Elements and Documents are Parent instances. Elements are also Content. Text, CDATA, EntityRef,
-ProcessingInstruction, Comment, and DocType are Content only.
-
-JDOM exposes the parent-child nature of the tree using a number of different mechanisms:
-
-- Parent instances have the `addContent(*)` methods
-- Parent instances have the `removeContent(*)` methods
-- Parent instances have the `getContentSize()` and `getContent(int)` methods
-- Parent instances have the `getContent()` and `getContent(Filter)` methods which return 'live'
-  Lists of the Parent's Content  
-    - modifications (adding, removing, setting) to the List are reflected immediately in the Parent
-    - modifications (adding, removing) to the Parent are reflected immediately in all Lists
-- Content instances have the `getParent()`, `getParentElement()` and `getDocument()` methods.
-- Content instances have the `detach()` method which removes that instance from its Parent.
-
-
-
-### Querying Content
-
-Using the same build example we have above, what if we wanted to get a list of the ant 'targets',
-and print their names?
-
-```java
-Element root = antbuild.getRootElement();
-for (Element target : root.getChildren("target")) {
-  System.out.println("We have target " + target.getAttributeValue("name"));
-}
-```
-
-We could do the same thing using an XPath query:
-
-```java
-XPathFactory xpfac = XPathFactory.instance();
-XPathExpression xp = xpfac.compile("//target/@name", Filters.attribute());
-for (Attribute att : xp.evaluate(antbuild)) {
-  System.out.println("We have target " + att.getValue());
-}
 ```
 
 
