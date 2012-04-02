@@ -36,11 +36,7 @@ JDOM models the tree hierarchy using a Parent/Child type linkage between the XML
 structures which can contain child content (`Document` and `Element`) extend the `Parent` interface.
 All structures which can be child content extend the `Content` abstract class. 
 
-## Processing
-
-Processing JDOM Content is easy. Even starting from Scratch.
-
-### The JDOM Tree
+## The JDOM Tree
 
 JDOM maintains a strict parent-child type relationship. Parent-type JDOM instances (`Parent`) have
 methods to access their content, and Child-type JDOM instances (`Content`) have methods to access
@@ -67,7 +63,7 @@ JDOM exposes the parent-child nature of the tree using a number of different mec
 - Content instances have the `getParent()`, `getParentElement()` and `getDocument()` methods.
 - Content instances have the `detach()` method which removes that instance from its Parent.
 
-### Creating New Content
+## Creating New Content
 
 What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the
 Java source files from "./src" to "./classes"
@@ -112,11 +108,54 @@ Document antbuild = new Document(project);
 
 The `antbuild` instance now contains a full XML tree representing the ant build.xml file.
 
-### Querying Content
+## Querying Content
+
+There are all sorts of ways you may want to query the JDOM Tree
+
+### Direct navigation
+
+Normally the programmer has a very good idea of what the XML content will look like. For example,
+in our build.xml file, the programmer may want to get the name of the job dependencies of the
+default ant task. This is a complex task, with data in attributes, elements, and more attributes.
+
+The following example shows one way (an ugly way) to get the results:
+
+```java
+Element root = antbuildgetRootElement();
+String deftarget = root.getAttributeValue("default", "all");
+for (int i = 0; i < root.getContentSize(); i++) {
+    Content content = root.getContent(i);
+    if (content instanceof Element) {
+        Element element = (Element)content;
+        if ("target".equals(element.getName()) &&
+                deftarget.equals(element.getAttribute("name").getValue())) {
+            System.out.println("The default target " + deftarget + 
+                    " has dependencies " + target.getAttributeValue("depends"));
+        }
+    }
+}
+```
+
+### Loops and Scans
+
+JDOM is designed to make scanning the tree easy. The above ugly example can be simplified by using
+the looping/scanning options. For example, the exact same results as above can be accomplished with:
+
+
+```java
+Element root = antbuildgetRootElement();
+String deftarget = root.getAttributeValue("default", "all");
+for (Element target : root.getChildren("target")) {
+    if (deftarget.equals(element.getAttributeValue("name"))) {
+        System.out.println("The default target " + deftarget + 
+                " has dependencies " + target.getAttributeValue("depends"));
+    }
+}
+```
 
 Using the same build example we have above, what if we wanted to get a list of the ant 'targets',
 and print their names? This example shows how you can query the Element content of a parent Element.
-In this case, it uses he getChildren(String) Method which returns all child Elements with the given
+In this case, it uses the `getChildren(String)` Method which returns all child Elements with the given
 name (as a `List<Element>`).
 
 ```java
@@ -126,13 +165,16 @@ for (Element target : root.getChildren("target")) {
 }
 ```
 
+### Accessing Attribute Values
+
 Getting attribute values is a common operation. You can see in the example above how the
 `getAttributeValue("name")` is used. The `getAttributeValue(*)` methods are special because they
 first check to see if the Attribute is defined, and only then check the attribute value. This
-makes it convenient to use. The `getAttributeValue(*)` methods are also available in a way that
-returns a special default value if the attribute was not defined on the Element. Ant build files
-allow you to set a description on the ant targets. The example build file does not set a description
-but, out code can be modified to print the description, or a meaningful message if there is none
+makes them convenient to use. The `getAttributeValue(*)` methods are also available in a way that
+returns a special default value if the attribute was not defined on the Element. As an example,
+ant build files allow an optional 'description' attribute for targets, but the example build file
+does not set one. Our query code can be modified to print the description, or a meaningful message
+if there is none:
 
 ```java
 Element root = antbuild.getRootElement();
@@ -142,10 +184,23 @@ for (Element target : root.getChildren("target")) {
 }
 ```
 
+### Retrieving String Content
+
 Retrieving character content from an Element is also easy. In most cases, the programmer has a very
 good idea of what the XML structures is that they are accessing. In our example, we are processing
 a build.xml file. One of the items in that build is the 'echo' task. What if we wanted to get that
-text value? What if we wanted to change it to something else?
+text value?
+
+```java
+Element root = antbuild.getRootElement();
+Element target = root.getChild("target"); // gets the first 'target'
+Element echo = target.getChild("echo");
+String message = echo.getText();
+System.out.prinln("echo has message: " + message):
+```
+
+
+What if we wanted to change the 'echo' message to something else?
 
 ```java
 Element root = antbuild.getRootElement();
@@ -157,8 +212,8 @@ echo.setText("Compile Complete!");
 ```
 
 Note that `getText()` gets all the character content for an Element, and also that Element's child
-elements. In the example above, we would, by coincidence, also get the same results printed to
-the output, but the XML tree would be different if we did:
+elements. By coincidence, we would also get the same results printed to the output, but the XML tree
+would be different if we did:
 
 ```java
 Element root = antbuild.getRootElement();
@@ -174,7 +229,11 @@ build.xml content would look like:
 <project default="compile">Build Complete!</project>
 ```
  
-All the content below root would be replaced with the new text value. Use setText() with caution.
+All the content below root would be replaced with the new text value. `Use setText()` with
+caution because it removes all current content and replaces it all with the specified text.
+
+
+## XPath
 
 We could do the same thing using an XPath query:
 
