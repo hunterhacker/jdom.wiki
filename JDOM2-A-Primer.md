@@ -6,11 +6,12 @@ you may want to do with XML, and describes how JDOM can help.
 
 JDOM is an in-memory representation of an XML document. XML consists of elements (which have
 attributes), text data, 'entity' references, processing instructions, and comments. XML documents
-can also have a DocType declaration before the root element.
+can also have a DocType declaration, Comments, and Processing Instructions before the root element.
 
 Elements and Attributes are 'named', and the full name for an element or attribute consists of its
 'local' name, and its namespace URI. Think of these like first and last names respectively. The XML
-specification requires that Namespace URI's are identified by a 'prefix'.
+specification requires that Namespace URI's are referenced by a 'prefix', so there needs to be a
+Namespace declaration that links the Namespace URI to a prefix.
 
 Finally, XML content can be contained within a Document which can hold some 'meta' data for the XML.
 
@@ -68,7 +69,8 @@ JDOM exposes the parent-child nature of the tree using a number of different mec
 What if we wanted to build an 'ant' build.xml file? This will be a simple ant file that compiles the
 Java source files from "./src" to "./classes"
 
-We want the output to look like:
+We want the output to look like (have a look at the 'Retrieving String Content' section for some 
+important notes):
 
 ```
 <project default="compile">
@@ -92,7 +94,7 @@ javac.setAttribute("destdir", "./classes");
 javac.setAttribute("includes", "**/*.java");
 
 Element echo = new Element("echo");
-echo.setText("Build Complete!")
+echo.addContent(new Text("Build Complete!"));
 
 Element compile = new Element("target");
 compile.setAttribute("name","compile");
@@ -121,7 +123,7 @@ default ant task. This is a complex task, with data in attributes, elements, and
 The following example shows one way (an ugly way) to get the results:
 
 ```java
-Element root = antbuildgetRootElement();
+Element root = antbuild.getRootElement();
 String deftarget = root.getAttributeValue("default", "all");
 for (int i = 0; i < root.getContentSize(); i++) {
     Content content = root.getContent(i);
@@ -143,7 +145,7 @@ the looping/scanning options. For example, the exact same results as above can b
 
 
 ```java
-Element root = antbuildgetRootElement();
+Element root = antbuild.getRootElement();
 String deftarget = root.getAttributeValue("default", "all");
 for (Element target : root.getChildren("target")) {
     if (deftarget.equals(element.getAttributeValue("name"))) {
@@ -194,11 +196,63 @@ text value?
 ```java
 Element root = antbuild.getRootElement();
 Element target = root.getChild("target"); // gets the first 'target'
-Element echo = target.getChild("echo");
+Element echo = target.getChild("echo"); // gets the first 'echo'
 String message = echo.getText();
-System.out.prinln("echo has message: " + message):
+System.out.println("echo has message: " + message):
 ```
 
+Note that because we know our example document has only got one 'target' element, and there's just the
+one 'echo' element, we can get away with using the simple `getChild(String)` method.
+
+**Note about the example ant build.xml**  
+When the ant build file example was introduced, it showed the 'desired' XML result, and the JDOM/Java code
+to get that result. The reality is that the code does not produce the desired result.
+
+This is the 'desired' result:
+
+```
+<project default="compile">
+  <target name="compile">
+    <mkdir dir="./classes" />
+    <javac srcdir="./src" destdir="./classes" includes="**/*.java" />
+    <echo>Build Complete!</echo>
+  </target>
+</project>
+```
+
+and this is a better representation of the actual result the JDOM/Java code produces:
+
+```
+<project default="compile"><target name="compile"><mkdir dir="./classes" /><javac srcdir="./src" destdir="./classes" includes="**/*.java" /><echo>Build Complete!</echo></target></project>
+```
+
+The significance of this difference is in the Text content. In the 'desired' result there is a lot of
+whitespace newlines and indenting which makes the XML more (human) readable. That whitespace data would
+be represented by JDOM `Text` instances. The String "Build Complete!" is also represented by a `Text`
+instance. JDOM will normally represent one continuous character section as a single `Text` instance, but,
+there are some instances in which you get consecutive `Text` instances. In the example, we used the code:
+`echo.addContent(new Text("Build Complete!"));`. It would be quite legal, and it would be 'identical'
+(in an XML sense, not JDOM sense) to express the same thing as:
+
+```java
+echo.addContent(new Text("Build"));
+echo.addContent(new Text(" "));
+echo.addContent(new Text("Complete!"));
+```
+
+This type of circumstance happens relatively frequently, especially when `CDATA` is involved (remember,
+`CDATA` is a subclass of `Text`). Here is a completely different example:
+
+```
+<root>This is an unparsed <![CDATA[<Element/>]]> in some text</root>
+```
+
+If the above XML was 'loaded' by JDOM then the result would be a 'root' `Element` with three child `Content`
+items, a `Text`, a `CDATA` and another `Text`. But, remember, that `CDATA` is also `Text`!
+
+The `getText()` method is a massive simplification of XML Text processing, and it is only appropriate
+to use in limited ways. In this simplified example with the CDATA, if we were to run `root.getText()` we
+would get "This is an unparsed \<Element/\> in some text".
 
 What if we wanted to change the 'echo' message to something else?
 
