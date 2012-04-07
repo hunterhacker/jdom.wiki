@@ -12,7 +12,7 @@ Note that bugs encountered in JDOM2 when running under Java5 are likely to be se
 
 The following lists those Java6-and-newer features which have had to be accomodated to make the code run in Java5. This is a growing list of 'what not to do' in JDOM2 to maintain Java5 runtime compatibility.
 
-* avoid Arrays.copyOf(...) - JDOM2 has implemented an alternate org.jdom2.util.ArrayCopy.copyOf(Object[], int)
+* avoid Arrays.copyOf(...) - JDOM2 has implemented an alternate org.jdom2.internal.ArrayCopy.copyOf(Object[], int)
 * avoid use of ArrayDeque - use LinkedList or some other alternate.
 * avoid use of some javax.xml.XMLConstants constants which can disappear if you include StAX in a Java5 runtime. This is a complicated one, byt the StAX API is in JSR173, and this ships as a javax.xml.* API. This JSR library includes javax.xml.XMLConstants, but not all of the XMLConxtants are defined. This can cause wierd problems. As a consequence, avoid use of XMLConstants: FEATURE_SECURE_PROCESSING, W3C_*
 * avoid use of 'Source' based inputs for StAX parsers - Java5 does not support javax.xml.stream.XMLInputFactory methods with javax.xml.transform.Source arguments.
