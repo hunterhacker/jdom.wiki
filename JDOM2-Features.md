@@ -40,5 +40,5 @@ Serialization has been completely audited, revamped, and tested. All core JDOM c
 
 Clonable has been completely audited, revamped, and tested. All core JDOM content is completely cloneable. This includes: Attribute, all Parent, and all Content. Namespace is not Clonable. In addition, the clone() method has been made to have a covariant return type for each of these classes, thus `Element.clone()` returns `Element`, `Text.clone()` returns `Text`, etc.
 
-
+Cloning JDOM content will always result in a 'deep' clone, and the cloned content will always be detached. You cannot change any infomation related to the original content by changing the clone, and visa-versa.
 
