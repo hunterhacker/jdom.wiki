@@ -4,9 +4,9 @@ During the building of the JUnit tests it became necessary to produce simple new
 
 There is some resistance to the change, and, given that:
 
-1. it is 'easy' to configure JDOM to output using any specified sequence
-1. JDOM2 would be compatible with JDOM 1.x
-1. using the CRLF sequence makes it easy to edit files in basic windows tools like 'notepad'
+1. it is 'easy' to configure JDOM to output using any specified sequence  
+1. JDOM2 would be compatible with JDOM 1.x  
+1. using the CRLF sequence makes it easy to edit files in basic windows tools like 'notepad'  
 
 it is sensible to keep the existing default end-of-line sequence.
 
@@ -17,7 +17,8 @@ With all the above being said, it is time to introduce the new JDOM2 End-Of-Line
 1. it is now much easier to specify the common mechanisms for the end-of-line sequence.
 1. it is now possible to change the 'default' end-of-line sequence that a new Format instance will use.
 
-The first feature is implemented with the LineSeparator enumeration which itemizes a number of common sequences:
+The first feature is implemented with the `org.jdom2.output.LineSeparator` enumeration which itemizes a number of common sequences:
+
 1. DOS and CRLF are aliases.
 1. UNIX and NL are aliases
 1. NONE for no sequence at all.
@@ -26,6 +27,8 @@ The first feature is implemented with the LineSeparator enumeration which itemiz
 
 The Format class now supports setting the line termination sequence with the above LineSeparator enum.
 
-The second feature is implemented with the System property 'org.jdom2.output.LineSeparator'
+The second feature is implemented with the System property `org.jdom2.output.LineSeparator`
 
 `java -D org.jdom2.output.LineSeparator=SYSTEM ...`
+
+See the [JavaDoc for `LineSeparator`](http://hunterhacker.github.com/jdom/jdom2/apidocs/org/jdom2/output/LineSeparator.html) to get more information.
