@@ -1,0 +1,3 @@
+The W3 [specification for XMLBase URI's](http://www.w3.org/TR/xmlbase/) provides a framework for how XML Documents can implement a way to provide a 'Base' URI for any particular Element. The rules that this specification describes for calculating the Base URI for any particular Element have been implemented in the method `Element.getXMLBaseURI()`.
+
+See the specification for what a Base URI is, and how it can be used.
