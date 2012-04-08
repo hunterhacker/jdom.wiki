@@ -40,13 +40,5 @@ Serialization has been completely audited, revamped, and tested. All core JDOM c
 
 Clonable has been completely audited, revamped, and tested. All core JDOM content is completely cloneable. This includes: Attribute, all Parent, and all Content. Namespace is not Clonable. In addition, the clone() method has been made to have a covariant return type for each of these classes, thus `Element.clone()` returns `Element`, `Text.clone()` returns `Text`, etc.
 
-### Reflection
-
-There were a number of places in JDOM where reflection and introspection was used to determine what features were available. This sort of logic was required to support Java 1.2 while still also making certain Java 1.4 functionality possible. These places have been stripped and replaced with cleaner direct access to code functionality, which now effectively precludes support for previous versions of Java, but that's what JDOM2 is all about.
-
-### JDOMFactory
-
-This interface has been slightly extended to include methods for handling Attributes with the new AttributeType enum. Additionally, there is now a setRoot() factory method.
-
 
 
