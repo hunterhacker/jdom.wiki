@@ -274,7 +274,7 @@ Thus, there are essentially three ways to get the Text content from an Element:
 1. Using getText() and it's variants (Tim, Normalize - which format the text) for the Element.
 1. Using getValue() which recursively scans the Element and its child Elements and concatenates the Text items.
 
-## Setting String Content
+### Setting String Content
 
 Text content can be added the regular way by calling the `addContent(Text)` method. JDOM provlieds a shortcut method for this, the `addContent(String)` method.
 
@@ -282,7 +282,7 @@ If you want to wipe out the complete contents for an Element, and replace it all
 
 ## XPath
 
-We could do the same thing using an XPath query:
+We could do huge amounts of JDOM access using XPath queries. A previous build.xml example illustrated reporting all the existing target items in the build.xml file. We could do the same thing using XPath queries:
 
 ```java
 XPathFactory xpfac = XPathFactory.instance();
