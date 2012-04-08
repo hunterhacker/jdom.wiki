@@ -265,27 +265,20 @@ System.out.prinln("echo has message: " + message):
 echo.setText("Compile Complete!");
 ```
 
-Note that `getText()` gets all the character content for an Element, and also that Element's child
-elements. By coincidence, we would also get the same results printed to the output, but the XML tree
-would be different if we did:
+Note that `getText()` gets all the character content for an Element, but not that Element's child
+elements. This is different to the concept of `Element.getValue()` which merges the Element's text with all of the child Element's Text values recursively.
 
-```java
-Element root = antbuild.getRootElement();
-String message = root.getText();
-System.out.prinln("root has message: " + message):
-root.setText("Compile Complete!");
-```
+Thus, there are essentially three ways to get the Text content from an Element:
 
-If we ran the above code the output would say "root has message: Build Complete!" but the
-build.xml content would look like:
+1. Using getContent(*) and filtering for thr `Text` items.
+1. Using getText() and it's variants (Tim, Normalize - which format the text) for the Element.
+1. Using getValue() which recursively scans the Element and its child Elements and concatenates the Text items.
 
-```
-<project default="compile">Build Complete!</project>
-```
- 
-All the content below root would be replaced with the new text value. `Use setText()` with
-caution because it removes all current content and replaces it all with the specified text.
+## Setting String Content
 
+Text content can be added the regular way by calling the `addContent(Text)` method. JDOM provlieds a shortcut method for this, the `addContent(String)` method.
+
+If you want to wipe out the complete contents for an Element, and replace it all with a single Text item, you can use the Element.setText(String) method.
 
 ## XPath
 
