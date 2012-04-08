@@ -27,6 +27,7 @@ In addition to this obvious change, there are a lot of other changes.
 * [Reduced Memory Footprint](./JDOM2-Feature-Reduced-Memory-Footprint)
 * [Specified Attributes](./JDOM2-Feature-Attribute-Specified)
 * [XMLBaseURI](./JDOM2-Feature-XMLBase-URI)
+* [Text Coalesce](./JDOM2-Feature-Text-Coalesce)
 
 
 In addition to the major extensions and features above a number of other notable changes have been made too.
