@@ -1,4 +1,4 @@
-JDOM Contrib has previouly had code which parses a DTD document, and identifies those Attributes in the DTD which are 'defaulted' in the input. It has matching code which hooks in to the XMLOutputter to exclude those Attributes from the output if the attribute is simply a defaulted input value. The logic is that the output will have reference to the DTD, and any application which processes the output XML will automatically have the defaulted Attributes added back in again. The benefit is that the output XML is much smaller, cleaner, and 'readable'.
+JDOM Contrib has previously had code which parses a DTD document, and identifies those Attributes in the DTD which are 'defaulted' in the input. It has matching code which hooks in to the XMLOutputter to exclude those Attributes from the output if the attribute is simply a defaulted input value. The logic is that the output will have reference to the DTD, and any application which processes the output XML will automatically have the defaulted Attributes added back in again. The benefit is that the output XML is much smaller, cleaner, and 'readable'.
 
 There are a number of drawbacks to this system:
 
