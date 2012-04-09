@@ -1,7 +1,3 @@
-** JDOM 2.0.0 is about to be released (8 April 2012). These Wiki pages are being updated to reflect the new JDOM version.
-Please be patient if you notice things are n an intermediate state. When the release is complete, this message will be
-removed. **
-
 JDOM provides a complete, Java-based solution for accessing, manipulating,
 and outputting XML data from Java code. These wiki pages are designed to contain development type information. These pages are more 'dynamic' than the official pages at [www.jdom.org](http://www.jdom.org).
 
