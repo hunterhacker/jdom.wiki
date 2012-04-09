@@ -11,7 +11,7 @@ JDOM 2.x
 - [[Getting Started|JDOM2-A-Primer]]
 - [JavaDoc](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html)
 - [Coverage](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html)
-- [UnitTests](http://hunterhacker.github.com/jdom/jdom2/junit-report/index.html)
+- [UnitTests](http://hunterhacker.github.com/jdom/jdom2/junit.report/index.html)
 - [[Features|JDOM2-Features]]
 - [[JDOM 1.x to JDOM 2.x|JDOM2-Migration-Issues]]
 - [[Dependencies|JDOM2-Dependencies-and-Supported-Versions]]
