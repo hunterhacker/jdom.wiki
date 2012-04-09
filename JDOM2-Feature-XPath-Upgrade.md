@@ -25,7 +25,7 @@ Thus, using the namespaces on the context to 'augment' the compiled XPath expres
 
 ### The XPath string, boolean, and number value:
 
-The XPath class has the functions: valueOf(), numberVaueOf(), and booleanValueOf(). These functions relate to the fact that XPath expressions can return values of these types.
+The XPath class has the functions: valueOf(), numberValueOf(), and booleanValueOf(). These functions relate to the fact that XPath expressions can return values of these types.
 But, the XPath-way to do functions like this would be to use the appropriate XPath function: string(), number(), or boolean(). These JDOM XPath methods are just 'sugar functions' that closely resemble functionality that is built in to the Jaxen library only.
 
 In a generic-typed world, it makes sense to remove these functions and replace them with appropriately typed generic functions. Additionally, XPath 2.0 has a multitude of return types, not just String, Double, and Boolean.
