@@ -270,13 +270,13 @@ elements. This is different to the concept of `Element.getValue()` which merges 
 
 Thus, there are essentially three ways to get the Text content from an Element:
 
-1. Using getContent(*) and filtering for thr `Text` items.
-1. Using getText() and it's variants (Tim, Normalize - which format the text) for the Element.
+1. Using getContent(*) and filtering for the `Text` items.
+1. Using getText() and its variants (Trim, Normalize - which format the text) for the Element.
 1. Using getValue() which recursively scans the Element and its child Elements and concatenates the Text items.
 
 ### Setting String Content
 
-Text content can be added the regular way by calling the `addContent(Text)` method. JDOM provlieds a shortcut method for this, the `addContent(String)` method.
+Text content can be added the regular way by calling the `addContent(Text)` method. JDOM provides a shortcut method for this, the `addContent(String)` method.
 
 If you want to wipe out the complete contents for an Element, and replace it all with a single Text item, you can use the Element.setText(String) method.
 
