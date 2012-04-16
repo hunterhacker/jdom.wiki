@@ -1,0 +1,1 @@
+This page details both how the JDOM 2.x code is tested on Android, and how to include JDOM2 in your Android project
