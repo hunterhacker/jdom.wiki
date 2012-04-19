@@ -91,3 +91,7 @@ The StAX test code simply cannot run on Android. The core StAX Libraries are not
 ### DocType Internal Subset
 
 Xerces SAX Parser provides any internal subset data from the DocType as part of the SAX Build process. The Android SAX parser does not. This is causing about a dozen tests to fail. This issue is not critical though, I don't think.
+
+### ExpandExternalEntities cannot be toggled.
+
+The Android parser ignores the feature to turn off entity expansion (expand-general-entities). As a consequence, the Unit tests that expect to parse a document and get a JDOM EntityRef in the results are going to fail.
