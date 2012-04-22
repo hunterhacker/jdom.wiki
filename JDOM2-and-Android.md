@@ -72,7 +72,7 @@ Thus, it is important to note that, for regular JDOM testing, the resources are 
 
 # Test Results
 
-As this testing process was built, a number of technical issues in JDOM became apparent. Eah of these issues could be called a 'bug' in JDOM's run-anywhere status. These issues have been resolved.
+As this testing process was built, a number of technical issues in JDOM became apparent. Each of these issues could be called a 'bug' in JDOM's run-anywhere status. The following issues have been resolved:
 
 0. JUnit tests were using ResourceBundles which do not work on Android. These were replaced with equivalent, but simpler mechanisms.
 0. The XMLReaders Enumeration is a critical, and significant feature in JDOM 2.x. This Enumeration was failing to initialize through because the default javax.xml.validate.SchemaFactory class does not implement an XSD Schema validation mechanism (which is against the specifications for SchemaFactory). Because the enumeration failed to initialize, all references to the Enumeration threw ClassNotFound errors!
