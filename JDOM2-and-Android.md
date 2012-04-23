@@ -1,13 +1,22 @@
-This page details four things:
+This page details five things:
 
-0. how to include JDOM2 in your Android project
-0. standard JDOM functionality that is unavailable or limited on Android
-0. standard JDOM functionality that may have suprising results on Android
-0. how the JDOM 2.x code is tested on Android
+0. Statement of support for Android.
+0. How to include JDOM2 in your Android project
+0. Standard JDOM functionality that is unavailable or limited on Android
+0. Standard JDOM functionality that may have suprising results on Android
+0. How the JDOM 2.x code is tested on Android
+
+# Statement of JDOM Compatibility with Android
+
+***JDOM is fully functional on Android.*** This is 'tecnhically' true. Android itself is signifcantly limited though in the following areas:
+
+- Android has no StAX API and no StAX implementation. As a result, JDOM cannot read from or write to StAX input and output streams
+- The default (ExpatParser) DOM and SAX parsers on Android have limitations in three areas: Validation; suppression of Entity Expansion; handling of the content of DocType declarations.
+- It appears to be (currently) impossible to find an Android-compatible SAX/DOM parser that does do XML Validation 
 
 # Including JDOM in your project
 
-Drop the JDOM 'core' jar in your `libs` folder in your Android project folder. You may need to create the `libs` folder if you do not already have it. (note, it is the `libs` folder with an 's', not `lib`).
+Drop the JDOM 'core' jar in your `libs` folder in your Android project folder. You may need to create the `libs` folder if you do not already have it (note, it is the `libs` folder with an 's', not `lib`).
 
 The following should be considered:
 
@@ -24,11 +33,11 @@ JDOM relies on a third-party parser to load XML documents and to validate the in
 
 # What JDOM functionality has suprising results on Android
 
-The big issue is the lack of a complete XML parser on Android. The default Android parser has significant limitations, and these limitations are apparent. Fortunately, it is possible to override the default parser, but this is complicated... Still, it makes sense to do two things: list the issues with the default Android parser; and show how to install a 'third party' parser, and make it all work.
+The big issue is the lack of a complete XML parser on Android. The default Android parser has significant limitations, and these limitations are apparent. It is possible to override the default parser, but in the long run that does not help much. Still, it makes sense to do two things: list the issues with the default Android parser; and show how to install a 'third party' parser, even though it will not all work...
 
 ## The default Android Parser
 
-Here is a full breakdown of the failing [[JUnit test cases when run on Android|JDOM2---Android-Test-Analysis]]
+Here is a full breakdown of the [[failing JUnit test cases|JDOM2---Android-Test-Analysis]] when run on Android.
 
 The following issues are notable on the standard XML Parser in Android:
 
@@ -37,12 +46,13 @@ The following issues are notable on the standard XML Parser in Android:
 
 The issues related to the XMLSchema are considerable. Of importance are:
 
+0. `XMLReaders.DTDVALIDATING` will cause a JDOMException if you try to use it.
 0. `XMLReaders.XSDVALIDATING` will cause a JDOMException if you try to use it.
 0. `XMLReaderXSDFactory` will throw JDOMException from the constructor.
 
 ## A Third-party Parser
 
-It is logical to consider Xerces as the third-party parser, but this issue is complicated enough to require it's own page... [[Xerces on Android|JDOM2---Android-With-Xerces]]. Note: ***Using Xerces Does Not Solve This Issue - it causes an adroid application crash!***
+It is logical to consider Xerces as the third-party parser, but this issue is complicated enough to require it's own page... [[Xerces on Android|JDOM2---Android-With-Xerces]]. Note: ***Using Xerces Does Not Solve All These Issues - it causes an adroid application crash!***
 
 # Testing JDOM in Android
 
