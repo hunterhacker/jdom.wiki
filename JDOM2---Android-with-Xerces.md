@@ -2,6 +2,12 @@ Installing and using Xerces in your Android project is not simple.
 
 The default XMLReader is `org.apache.harmony.ExpatReader`. This class is loaded irrespective of whether your 'android dependencies' jar is before the android-core jar in your ecplipse classpath. I take it to mean that Android does not implement the JAXP process completely....
 
+I have tried a number of different mechanisms for loading Xerces in such a way that it successfully can validate using XSD documents, and each attempt has failed. Here are the general details of each attempt.
+
+As far as I can tell: ***Currently there is no working mechanism to do XML Schema validation on XML documents on Android***
+
+Please, please, please prove me wrong ... ;-)
+
 # Failed Attempt 1
 
 So, the logical thing to do is to force the Xerces logic in to the process.... the following code attempts to load an XMLSchema validator that uses the 'internally refereced' xsd to validate a document.
@@ -61,7 +67,7 @@ Unfortunately, the internal Xerces code (both 2.10 and 2.11) has, buried in it, 
 04-23 02:20:34.018: I/dalvikvm(632): Wrote stack traces to '/data/anr/traces.txt'
 ```
 
-Failed Attempt #2
+# Failed Attempt 2
 
 So, using the 'modern' mechanisms for specifying the XMLSchema are broken, but, what about using raw SAX2 methods?
 
