@@ -1,0 +1,1 @@
+Installing and using Xerces in your Android project is not simple.
