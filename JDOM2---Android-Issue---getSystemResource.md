@@ -8,7 +8,17 @@ While I have 'wasted' a lot of time on this problem, the actual problem is one o
 2. this.getClass().getResource(...) will work on Android with limitations/expectations.
 3. this.getClass().getClassLoader().getResource(...) will also work on Android with limitations/expectations.
 
-I have put together some test code.... the following methods:
+I have put together some test code to illustrate my education, but, first, a conclusion:
+
+## Conclusion
+
+```this.getClass().getResource(...)``` and ```this.getClass().getClassLoader().getResource(...)``` work as expected, and seemingly identically, on bothe regular Java and Android. The first one works if you use an absolute path to the resource, or a relative path to the package the ```this``` class is in. The second one also works on Android and again you should be careful with your 'path' to the resource, it only effectively works with a relative path, relative to the 'top' of the classpath.
+
+
+## Example Code
+
+
+.... the following methods:
 
 ```java
 	public final String getResource(final String res) {
