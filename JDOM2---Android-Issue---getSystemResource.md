@@ -1,19 +1,24 @@
 JDOM JUnit tests use ```ClassLoader.getSystemResource("name")``` to create URLs that can be used as input to the various Build processes. When transferred to Android these tests have all been failing because the value returned from ```ClassLoader.getSystemResource(...)``` has been null.
 
-The 'internet' is full of references to people complaining about this issue, but it is relatively sparse on clear references to a solution.
+The 'internet' is full of references to people complaining about this issue, but it is relatively sparse on clear references to a solution, and where solutions are given, there is no 'reasoning' for why the solution works.
 
-While I have 'wasted' a lot of time on this problem, the actual problem is one of my understanding (PICNIC - problem in chair, not in computer). As a result of 'study', I can make the following observations... (first though, some assumptions: you have a resource 'Data.txt' in your jar file, in the 'package' "net.tuis.cltest"):
+While I have 'wasted' a lot of time on this problem, the actual problem is one of my understanding (PICNIC - problem in chair, not in computer). As a result of 'study', I can make the following observations of a simple case ... (first though, some assumptions: you have a resource 'Data.txt' in your jar file, in the 'package' "org.example"):
 
-1. ClassLoader.getSystemResource("org/example/) will never likely give you what you want on Android.... the resources in your Jar files are not loaded by the Android equivalent of the 'System' class loader.
-2. this.getClass().getResource(...) will work on Android with limitations/expectations.
-3. this.getClass().getClassLoader().getResource(...) will also work on Android with limitations/expectations.
+1. ```ClassLoader.getSystemResource("org/example/Data.txt")``` will never likely give you what you want on Android.... the resources in your Jar files are not loaded by the Android equivalent of the 'System' class loader.
+2. ```this.getClass().getResource(...)``` will work on Android with limitations/expectations.
+3. ```this.getClass().getClassLoader().getResource(...)``` will also work on Android with limitations/expectations.
+
+Here are some of the 'lessons' I have leared:
+
+- ```ClassLoader.getSystemResource(...)``` is essentially useless on Android.
+- When using an Android 'Test' project the rules are different to when using the main project.
+- You have to be very careful about whether you use relative or absolute paths (on both Java and Android), and you need to know which method expects which convention (Java and Android are consistent in this behaviour).
 
 I have put together some test code to illustrate my education, but, first, a conclusion:
 
 ## Conclusion
 
-The methods ```this.getClass().getResource(...)``` and ```this.getClass().getClassLoader().getResource(...)``` work as expected, and seemingly identically, on bothe regular Java and Android. The first one works if you use an absolute path to the resource, or a relative path to the package the ```this``` class is in. The second one also works on Android and again you should be careful with your 'path' to the resource, it only effectively works with a relative path, relative to the 'top' of the classpath.
-
+The methods ```this.getClass().getResource(...)``` and ```this.getClass().getClassLoader().getResource(...)``` work as expected, and seemingly identically, on both regular Java and Android. The first one works if you use an absolute path to the resource, or a relative path to the package the ```this``` class is in. The second one also works on Android and again you should be careful with your 'path' to the resource, it only effectively works with a relative path, relative to the 'top' of the classpath.
 
 ## Example Code
 
