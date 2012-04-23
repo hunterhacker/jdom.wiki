@@ -28,6 +28,8 @@ The big issue is the lack of a complete XML parser on Android. The default Andro
 
 ## The default Android Parser
 
+Here is a full breakdown of the failing [[JUnit test cases when run on Android|JDOM2---Android-Test-Analysis]]
+
 The following issues are notable on the standard XML Parser in Android:
 
 0. The parser does not 'forward' the DOCTYPE's internal-subset to the SAXHandler when SAX Parsing (does not recognize the optional `org.xml.sax.ext.DeclHandler` specification). The most significant issue related to this is that JDOM is not able to output the file with the same information as the source.
