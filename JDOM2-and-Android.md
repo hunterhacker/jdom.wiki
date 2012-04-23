@@ -1,27 +1,61 @@
 This page details four things:
 
-0. how the JDOM 2.x code is tested on Android
 0. how to include JDOM2 in your Android project
-0. what standard JDOM functionality is not available on Android
-0. details of each issue linked to a seperate Wiki page.
+0. standard JDOM functionality that is unavailable or limited on Android
+0. standard JDOM functionality that may have suprising results on Android
+0. how the JDOM 2.x code is tested on Android
+
+# Including JDOM in your project
+
+Drop the JDOM 'core' jar in your `libs` folder in your Android project folder. You may need to create the `libs` folder if you do not already have it. (note, it is the `libs` folder with an 's', not `lib`).
+
+The following should be considered:
+
+- If you need to use XPath expressions, you will probably want to include the Jaxen jar as well.
+- there are some additional notes in later sections of this page that detail other factors you may need to consider. Please read this entire page.
+
+# What's Impossible or Limited
+
+StAX related functionality: Android uses a different type of 'Pull-parsing' - search for 'Android XML Pull Parser'. JDOM is not compatible with this parser, and given that the parser is not implemented in regular Java, it will not happen. Further, Android makes it intentionally difficult to implement new classes in the 'java*' packages, so it is essentially impractical to add the API's necessary to include StAX parsing.
+
+Apart from StAX, ***everything*** else in JDOM works! That's the good news, but it comes with one big ***BUT***:
+
+JDOM relies on a third-party parser to load XML documents and to validate the input, and the default Android parser is different to the standard Java parser, and it is also different to Xerces. As a consequence, there are a number of JDOM test cases that fail on Android, but these are not the fault of JDOM, but rather they are limitations of Android. See the next section for a description of these issues.
+
+# What JDOM functionality has suprising results on Android
+
+The big issue is the lack of a complete XML parser on Android. The default Android parser has significant limitations, and these limitations are apparent. Fortunately, it is possible to override the default parser, but this is complicated... Still, it makes sense to do two things: list the issues with the default Android parser; and show how to install a 'third party' parser, and make it all work.
+
+## The default Android Parser
+
+The following issues are notable on the standard XML Parser in Android:
+
+0. The parser does not 'forward' the DOCTYPE's internal-subset to the SAXHandler when SAX Parsing (does not recognize the optional `org.xml.sax.ext.DeclHandler` specification). The most significant issue related to this is that JDOM is not able to output the file with the same information as the source.
+0. Does not implement the ***required*** XMLSchema validation (despite the [documentation](http://developer.android.com/reference/javax/xml/validation/SchemaFactory.html#newInstance%28java.lang.String%29) -  `SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI)` throws `IllegalArgumentException`!!!
+
+The issues related tot he XMLSchema are considerable. Of importance are:
+
+0. `XMLReaders.XSDVALIDATING` will cause a JDOMException if you try to use it
+
+
+## A Third-party Parser
+
+It is logical to consider Xerces as the third-party parser, but this issue is complicated enough to require it's own page... [[Xerces on Android|JDOM2---Android-With-Xerces]]
 
 # Testing JDOM in Android
 
-Android has a few built-in mechanisms for testing code. The most rigorous mechanism is to actually run the full JDOM test harness on an (emulated) Android device. There are a few challenges with this approach:
+Android has a few built-in mechanisms for testing code. The most rigorous mechanism is to actually run the full JDOM test harness on an (emulated) Android device. There are a few challenges with this approach and it is valuable to document how the actual tests are run (these are 'logistics issues' purely related to getting the test infrastructure running):
 
-0. Android uses JUnit3 as a 'foundation' for unit testing, and all the (1800+) JDOM unit tests are written in JUnit4
-0. A number of JDOM tests read and parse XML 'files' (and DTD's, and XSD's, etc.) and the existing mechanisms in the JDOM tests for accessing these files is 'broken' on Android [[ClassLoader.getSystemResource()|JDOM2-Android-getSystemResource]].
-0. JDOM has 1800 unit tests, but the eclipse/android test interface cannot process more than a few hunded at a time, before the 'RPC' channel overflows and you get a [Failed Binder Transaction](http://stackoverflow.com/questions/3576887/large-amount-of-unit-tests-cause-freezes-with-failed-binder-transaction).
+0. Android uses JUnit3 as a 'foundation' for unit testing, and all the (1800+) JDOM unit tests are written in JUnit4 (this issue has been worked around).
+0. A number of JDOM tests read and parse XML 'files' (and DTD's, and XSD's, etc.) and the existing mechanisms in the JDOM tests for accessing these files is 'broken' on Android [[ClassLoader.getSystemResource()|JDOM2---Android-Issue---getSystemResource]] (this issue has been worked around).
+0. JDOM has 1800 unit tests, but the eclipse/android test interface cannot process more than a few hunded at a time, before the 'RPC' channel overflows and you get a [Failed Binder Transaction](http://stackoverflow.com/questions/3576887/large-amount-of-unit-tests-cause-freezes-with-failed-binder-transaction) (this issue is resolved by using the 'ant' build process for Android).
 0. Android has some missing functionality which is/was directly referenced by JDOM Unit tests (ResourceBundles)
-0. Android's XML parser is different to Xerces and produces different results.
-
-All these issues haven been worked around in some manner...
 
 ## A Brief WalkThrough
 
 Android testing is set up with two Android projects. The first project is the 'real' project, and the second project is the 'Test' project. The two projects are linked using Android project references. You build the two projects in to seperate android 'apps', and then install both apps on to the Android device. After they are installed, you then run the tests on the device. The test results are returned to the 'calling' process.
 
-A special note must be made about 'resources'. 'Resource' has a number of meanings in Java and Android. In Android, a resource is a special construct that is available as a special static class called 'R'. JDOM uses a different type of resource accessed through ClassLoader.getSystemResource(...), and the ClassLoader.getSystemResource(...) type methods are completely unreliable on Android. So, these JDOM resources needed to be loaded in to Android in a different way. The only really logical way to do that is though what Android calls 'Assets'. Unfortunately, JDOM needs to access these resources through URL's because in many cases JDOM needs to parse documents which have internal DTD's and XSD's which themselves are relative URL's to the Document.
+A special note must be made about 'resources'. 'Resource' has a number of meanings in Java and Android. In Android, a resource is a special construct that is available as a special static class called 'R'. JDOM uses a different type of resource accessed through `ClassLoader.getSystemResource(...)`, and the `ClassLoader.getSystemResource(...)` type methods are completely unreliable on Android. After a lot of back-and-forth, including using custom on-load procedures to move Android 'assets' to the 'cache' filesystem, it was discovered that the `this.getClass().getResource(...)` method is reliable on both Android and Java... see [[ClassLoader.getSystemResource()|JDOM2---Android-Issue---getSystemResource]].
 
 There are some significant logistical problems with setting up the JDOM tests in such an environment:
 
@@ -30,19 +64,19 @@ There are some significant logistical problems with setting up the JDOM tests in
 0. You need all 'resources' to be in the main app.
 0. All the 'resources' need to be made accessible in some form that can be expressed as a URL.
 0. You need all the JUnit tests to be in the form of JUnit3 tests
-0. The JUnit tests need to be installed in the test app.
+0. The actual JUnit tests need to be installed in the test app.
 
 All these requirements have been met in a way that makes it almost easy.... ;-)
 
-# Testing JDOM Recipe - The '13 Steps'
+## Putting it together - The '13 Steps'
 
-In essence, if you want to run the tests yourself, you need to:
+The testing process has been almost entirely automated now. In essence, if you want to run the tests yourself, you need to:
 
-0. Install a Java JDK, and set up your JAVA_HOME and PATH
+0. Install a Java JDK, and set up your JAVA_HOME and PATH.
 0. Install Apache 'ant' and set up your ANT_HOME and PATH.
 0. Install the Android SDK and add `<AndroidDirectory>/tools` to your PATH
 0. Create a directory to work in. I recommend something like `C:\jdom` for windows, or `$HOME/jdom` for UNIX.
-0. Choose a name for your Android roject. I use 'JUT' for 'JDOM Unit Testing'
+0. Choose a name for your Android project. I use 'JUT' for 'JDOM Unit Testing'
 0. Create the 'main' Android project: `android create project --target android-15 --name JUT --path ./JUT --activity JUTActivity --package org.jdom2`
 0. Create the 'test' Android project: `android create test-project -m ../JUT -n JUTTest -p JUTTest`
 0. Get the JDOM source code from GitHub: `git clone git://github.com/hunterhacker/jdom.git`
@@ -56,24 +90,18 @@ In essence, if you want to run the tests yourself, you need to:
 0. Install the JUT apps: `ant installt`
 0. Run the tests: `ant test`
 
-# The Magic JDOM 'android' ant target
+### The Magic JDOM 'android' ant target
 
 This is the part that interfaces the JDOM project with Android. It does the following:
 
 0. compiles JDOM
 0. builds the JDOM jars
-0. Creates a copy of the JUnit test jar in the main Android project which contains only the classes, with no resources. These classes are the original JUnit4 tests.
+0. Copies the JDOM-JUnit test jar (test classes and resources) in to the main Android project. These classes are the original ***JUnit4*** tests.
 0. Copies the core and contrib JDOM jars to the main Android project.
 0. Copies all the 'support' jars to the main Android project (JUnit4 library, Xalan, Jaxen, etc.)
-0. Copies all the test resources in to the main Android project's 'assets' folder.
-0. Creates JUnit3 wrapper classes and methods in the 'test' Android project for each JUnit4 test. It first applies a limited amount of 'filtering' for some tests (like it does not test StAX-based code).
-0. It adds a special 'AndroidFetch' class to the test project.
+0. Creates ***JUnit3*** wrapper classes and methods in the 'test' Android project for each JUnit4 test. It first applies a limited amount of 'filtering' for some tests (like it does not test StAX-based code).
 
-There are two items of note here. The first item is that a conversion layer is created to translate the JUnit4 tests in JDOM to JUnit3 tests in Android. This layer essentially wraps each JUnit4 test in whatever means necessary to make it behave as if it was called from a JUnit4 TestRunner. You can inspect the generated JUnit3 source code in the test Android project. The program that does this conversion is included in the JDOM contrib section: `org.jdom2.contrib.android.TranslateTests`
-
-The second item of note is that all the JDOM JUnit tests now use the new class 'FidoFetch' to get test resources (URLs and Streams). This new class is in the JDOM test area called `org.jdom2.test.util.FidoFetch`. This class 'supplies' the tests with the resources they may need. When running on Android there is a special implementation of this FidoFetch called `org.jdom2.test.util.AndroidFetch`. This special implementation converts the Android 'assets' to regular Android File instances. The File instances are important because you can make File URL's, and these File URL's can be used for the JDOM tests.
-
-Thus, it is important to note that, for regular JDOM testing, the resources are retrieved (using FidoFetch) as either `ClassLoader.getResource(name)` or `ClassLoader.getResourceAsStream(name)`, but on Android they are retrieved (using a specialized FidoFetch) as `new File(dir, name).toURI().toURL()` and `new FileInputStream(new File(dir,name))` respectively.
+***Note:*** a conversion layer is created to translate the JUnit4 tests in JDOM to JUnit3 tests in Android. This layer essentially wraps each JUnit4 test in whatever means necessary to make it behave as if it was called from a JUnit4 TestRunner. You can inspect the generated JUnit3 source code in the test Android project. The program that does this conversion is included in the JDOM contrib section: `org.jdom2.contrib.android.TranslateTests`
 
 # Test Results
 
