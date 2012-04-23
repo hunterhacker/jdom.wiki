@@ -12,7 +12,7 @@ I have put together some test code to illustrate my education, but, first, a con
 
 ## Conclusion
 
-```this.getClass().getResource(...)``` and ```this.getClass().getClassLoader().getResource(...)``` work as expected, and seemingly identically, on bothe regular Java and Android. The first one works if you use an absolute path to the resource, or a relative path to the package the ```this``` class is in. The second one also works on Android and again you should be careful with your 'path' to the resource, it only effectively works with a relative path, relative to the 'top' of the classpath.
+The methods ```this.getClass().getResource(...)``` and ```this.getClass().getClassLoader().getResource(...)``` work as expected, and seemingly identically, on bothe regular Java and Android. The first one works if you use an absolute path to the resource, or a relative path to the package the ```this``` class is in. The second one also works on Android and again you should be careful with your 'path' to the resource, it only effectively works with a relative path, relative to the 'top' of the classpath.
 
 
 ## Example Code
