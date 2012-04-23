@@ -33,14 +33,14 @@ The following issues are notable on the standard XML Parser in Android:
 0. The parser does not 'forward' the DOCTYPE's internal-subset to the SAXHandler when SAX Parsing (does not recognize the optional `org.xml.sax.ext.DeclHandler` specification). The most significant issue related to this is that JDOM is not able to output the file with the same information as the source.
 0. Does not implement the ***required*** XMLSchema validation (despite the [documentation](http://developer.android.com/reference/javax/xml/validation/SchemaFactory.html#newInstance%28java.lang.String%29) -  `SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI)` throws `IllegalArgumentException`!!!
 
-The issues related tot he XMLSchema are considerable. Of importance are:
+The issues related to the XMLSchema are considerable. Of importance are:
 
-0. `XMLReaders.XSDVALIDATING` will cause a JDOMException if you try to use it
-
+0. `XMLReaders.XSDVALIDATING` will cause a JDOMException if you try to use it.
+0. `XMLReaderXSDFactory` will throw JDOMException from the constructor.
 
 ## A Third-party Parser
 
-It is logical to consider Xerces as the third-party parser, but this issue is complicated enough to require it's own page... [[Xerces on Android|JDOM2---Android-With-Xerces]]
+It is logical to consider Xerces as the third-party parser, but this issue is complicated enough to require it's own page... [[Xerces on Android|JDOM2---Android-With-Xerces]]. Note: ***Using Xerces Does Not Solve This Issue - it causes an adroid application crash!***
 
 # Testing JDOM in Android
 
