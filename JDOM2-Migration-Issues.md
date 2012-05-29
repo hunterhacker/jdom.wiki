@@ -21,7 +21,7 @@ In your code:
 
 If you run in to any issues that are not 'import' related, then check out the 'gotcha' sections. If your issue is not addressed in the 'gotcha' sections, please drop a note on the jdom-interest mailing list.
 
-# Migtation Gotcha's
+# Migration Gotcha's
 
 There are three basic categories of issues you may encounter with a migration:
 
@@ -33,9 +33,9 @@ If you just 'use' JDOM (and have not customized it) then read up on the Deprecat
 
 ## Deprecation
 
-JDOM2 has deprecated some methods. Each deprecated method has a new substitute mechanism available. There is no deprecated 'functionality', only the way to accesscertain functionality has changed.
+JDOM2 has deprecated some methods. Each deprecated method has a new substitute mechanism available. There is no deprecated 'functionality', only the way to access certain functionality has changed.
 
-The following is a list of deprecated mthods, and the most likely substitution for the deprecated method.
+The following is a list of deprecated methods, and the most likely substitution for the deprecated method.
 
 ### SAXBuilder
 
