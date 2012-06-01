@@ -1,6 +1,6 @@
 The objective is to make the JDOM 1.1.2 jar available on maven-central so that other projects can just suck in the jdom jars by setting the appropriate dependencies in their project configurations.
 
-THis functionality is complete now. Skip to the end of the document for details on how it was done.
+This functionality is complete now. Skip to the end of the document for details on how it was done.
 
 # Objectives
 
