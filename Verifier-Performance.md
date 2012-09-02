@@ -47,3 +47,7 @@ Edited core Verifier.java class to use statically-initialized flags, and to use 
 After a reboot....
 
     Validating took: att=31.517ms emt=37.873ms char=216.025ms mem=145.047KB
+
+Running with Java7 update 7 instead of update 6....
+
+    Validating took: att=30.621ms emt=36.550ms char=203.170ms mem=144.875KB
