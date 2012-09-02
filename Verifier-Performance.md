@@ -39,3 +39,5 @@ Initial test with a 'BytePerChar' test:
 Edited core Verifier.java class to use statically-initialized flags, and to use masks internally.
 
     Validating took: att=30.966ms emt=37.198ms char=222.699ms mem=148.055KB
+    Validating took: att=30.719ms emt=37.122ms char=210.828ms mem=147.969KB
+
