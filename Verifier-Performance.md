@@ -30,3 +30,4 @@ You can download the [test data here](https://github.com/downloads/hunterhacker/
 The baseline test results (on my computer) are:
 
     Validating took: att=87.028ms emt=105.009ms char=305.780558ms
+    Validating took: att=86.347ms emt=111.598ms char=293.074ms mem=80.711KB
