@@ -35,3 +35,7 @@ The baseline test results (on my computer) are:
 Initial test with a 'BytePerChar' test:
 
     Validating took: att=32.758ms emt=38.448ms char=220.722ms mem=144.875KB
+
+Edited core Verifier.java class to use statically-initialized flags, and to use masks internally.
+
+    Validating took: att=32.072ms emt=38.560ms char=218.680ms mem=144.961KB
