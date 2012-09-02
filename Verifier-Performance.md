@@ -31,3 +31,7 @@ The baseline test results (on my computer) are:
 
     Validating took: att=87.028ms emt=105.009ms char=305.780558ms
     Validating took: att=86.347ms emt=111.598ms char=293.074ms mem=80.711KB
+
+Initial test with a 'BytePerChar' test:
+
+    Validating took: att=32.758ms emt=38.448ms char=220.722ms mem=144.875KB
