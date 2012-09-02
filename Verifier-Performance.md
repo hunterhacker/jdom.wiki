@@ -38,16 +38,4 @@ Initial test with a 'BytePerChar' test:
 
 Edited core Verifier.java class to use statically-initialized flags, and to use masks internally.
 
-    Validating took: att=32.072ms emt=38.560ms char=218.680ms mem=144.961KB
-
-'Inlined' isXMLCharacter call from checkCharacterData()
-
-    Validating took: att=32.160ms emt=36.086ms char=215.161ms mem=144.875KB
-
-After a reboot....
-
-    Validating took: att=31.517ms emt=37.873ms char=216.025ms mem=145.047KB
-
-Running with Java7 update 7 instead of update 6....
-
-    Validating took: att=30.621ms emt=36.550ms char=203.170ms mem=144.875KB
+    Validating took: att=30.966ms emt=37.198ms char=222.699ms mem=148.055KB
