@@ -21,10 +21,10 @@ Because the unicode characters associated with the 'East Asian' languages (Chine
 
 # Improvement Goals
 
-First, identify what in the Verifier is the most critical for performance.
-Second, create a current performance test system to measure a baseline and track progress.
-Third, final performance has to be at least twice as good as basline (runs in less than half the time).
-Fourth, the resulting code should still be relatively easy to understand, and easy to maintain.
+1. identify what in the Verifier is the most critical for performance.
+2. create a current performance test system to measure a baseline and track progress.
+3. final performance has to be at least twice as good as basline (runs in less than half the time).
+4. the resulting code should still be relatively easy to understand, and easy to maintain.
 
 ## Identifying the 'Critical' parts of the Verifier.
 
@@ -78,3 +78,8 @@ The Verifier was further tweakedwith a number of optimizations to reduce the exe
 
 As you can see, the verifier is now running in about a third of the time it used to for all the critical methods, but at the cost of about 64KB of memory.
 
+# Conclusion
+
+The performance goals have been met, but the code is significantly more complicated. Character usage in the XML spec does not change, so this is not code that will be maintained very much, and it is already a 'black box' of sorts, so changing it from one form of black box to another form is not really an issue. The only problem is that changes to th character classification now requires first editing the VerifierBuilder class, running it, and then pasting the results in to the Verifier class. This is cumbersome, but in theory, should be unnecessary now that it is done once (unless there is a mistake in a character classification, which is highly unlikely....).
+
+The performance gains are worth the maintenance challenges.
