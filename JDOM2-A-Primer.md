@@ -100,6 +100,7 @@ Element compile = new Element("target");
 compile.setAttribute("name","compile");
 compile.addContent(mkdir);
 compile.addContent(javac);
+compile.addContent(echo);
 
 Element project = new Element("project");
 project.setAttribute("default", "compile");
