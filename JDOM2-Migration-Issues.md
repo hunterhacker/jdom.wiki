@@ -6,9 +6,9 @@ Once the code compiles with JDOM2 (after importing org.jdom2 instead of org.jdom
 
 # One Potential Procedure
 
-In your [code](http://www.hostgatortalk.com):
+In your code:
 
-1. include the new jdom2.jar in the classpath (keep the old jdom jar in the path for the moment).
+1. include the new jdom2.jar in the [host](http://www.hostgatortalk.com) classpath (keep the old jdom jar in the path for the moment).
 1. Search/replace 'import org.jdom.' with 'import org.jdom2.'
 1. Fix places where you no longer need @SuppressWarnings(...) annotations
 1. Fix places where you are using deprecated methods... there is a table of replacement mechanisms below.
