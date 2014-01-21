@@ -6,16 +6,16 @@ Once the code compiles with JDOM2 (after importing org.jdom2 instead of org.jdom
 
 # One Potential Procedure
 
-In your code:
+In your [code](http://www.hostgatortalk.com):
 
 1. include the new jdom2.jar in the classpath (keep the old jdom jar in the path for the moment).
 1. Search/replace 'import org.jdom.' with 'import org.jdom2.'
 1. Fix places where you no longer need @SuppressWarnings(...) annotations
 1. Fix places where you are using deprecated methods... there is a table of replacement mechanisms below.
-1. compile the [code](http://www.hostgatortalk.com) - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
+1. compile the [code](http://www.hostgatorpromocodez.com) - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
 1. remove the jdom.jar Jar file from the classpath
-1. compile the code - check for old references that got missed somehow...
-1. Run your code
+1. compile the [code](http://www.hostgatorcoupon247.com/) - check for old references that got missed somehow...
+1. Run your [code](http://www.hostgatordiscountcodez.com)
 1. ....
 1. profit ?
 
