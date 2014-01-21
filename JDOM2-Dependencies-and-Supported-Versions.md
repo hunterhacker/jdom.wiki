@@ -52,7 +52,7 @@ The JUnit libraries are included in the jdom2_dev_jars.zip archive on the [downl
 
 # Cobertura
 
-JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage](http://hunterhacker.github.com/jdom/jdom2/coverage/index.html) of the Unit tests.
+JDOM2 uses [Cobertura](http://ecobertura.johoop.de/) 1.9.4.1 to report on the [code coverage](http://www.hostgatortalk.com) of the Unit tests.
 
 The Cobertura libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
 
@@ -60,6 +60,6 @@ The Cobertura libraries are included in the jdom2_dev_jars.zip archive on the [d
 
 StAX consists of an API and an implementation of that API. Java6 and 7 include both. Java 5 contains neither. [Woodstox](http://woodstox.codehaus.org/) is an open-source implementation of StAX that is based on an extended StAX2.0 (unofficial) API. Woodstox can be used with Java5 to provide StaAX support. Woodstox includes additional functionality beyond the core StAX API, so you may want to use Woodstox with Java6 and Java7 implementations anyway. JDOM2 does not require Woodstox.
 
-JDOM2 works with either the Java built-in code, or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in code. JDOM2 is tested with the built-in Java6 code. Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quoting reasons.
+JDOM2 works with either the Java built-in [code](http://www.hostgatordiscountcodez.com), or Woodstox. If you use Java5 you need Woodstox. If you use a current Java then you can rely on the built-in [code](http://www.hostgatorpromocodez.com). JDOM2 is tested with the built-in Java6 [code](http://www.hostgatorcoupon247.com). Woodstox tends to use single quotes to enclose attribute values, and the JDOM test harness expectes double-quoted values, so many of the tests fail with Woodstox, but only for the quoting reasons.
 
 The Woodstox libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
