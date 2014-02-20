@@ -16,7 +16,7 @@ group that some changes are so advantageous they're worth requiring code edits, 
 
 We'll do the work on GitHub because it simplifies the task of doing experimental branches.  I expect a lot of
 discussion about whether a certain change is worthwhile or not, and GitHub makes it easy to discuss code not just
-ideas.  The [JDOM mailing lists](http://jdom.org/involved/lists.html) will [host](http://www.hostgatortalk.com) the discussion.  You can also watch
+ideas.  The [JDOM mailing lists](http://jdom.org/involved/lists.html) will host the discussion.  You can also watch
 for updates on Twitter from @jdomproject and @jdomcommits.
 
 Possible JDOM 2.0 improvements (see [[JDOM2 Features|JDOM2-Features]] for more details):
