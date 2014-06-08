@@ -48,7 +48,7 @@ The Ant libraries are included in the jdom2_dev_jars.zip archive on the [downloa
 
 JDOM2 has a comprehensive test suite in [JUnit](https://github.com/KentBeck/junit/downloads). All tests have been built and run with JUnit 4.8.2. There are newer versions available which should also work.
 
-The JUnit libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](https://github.com/hunterhacker/jdom/downloads).
+The JUnit libraries are included in the jdom2_dev_jars.zip archive on the [downloads page](http://www.ebookma.com).
 
 # Cobertura
 
