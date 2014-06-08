@@ -84,7 +84,7 @@ Here are the references to the major JDOM 2.0 web-based resources. Some of these
 
 * [JDOM 2.0 Primer](./JDOM2\-A\-Primer) - Getting started with JDOM2
 * [JDOM 2.0 Dependencies and Supported Versions](./JDOM2\-Dependencies\-and\-Supported\-Versions) - JDOM2 limitations and requirements.
-* [JDOM 2.0 Snapshot Downloads](https://github.com/hunterhacker/jdom/downloads) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
+* [JDOM 2.0 Snapshot](https://github.com/hunterhacker/jdom/downloads) [Downloads](http://www.ebookma.com) - more details on the [Downloads Wiki](./JDOM2-Downloads) page.
 * [JDOM 2.0 Features](./JDOM2-Features) New and Revised functionality in JDOM 2.0 ('major' changes only)
 * [JDOM 1.x to JDOM 2.0 Migration Guide](./JDOM2\-Migration\-Issues)
 * [JDOM 2.0 API Documentation](http://hunterhacker.github.com/jdom/jdom2/apidocs/index.html) - revised to match the most recent posted snapshot download
