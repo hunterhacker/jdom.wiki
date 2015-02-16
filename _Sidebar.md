@@ -23,4 +23,4 @@ Developing JDOM
 - [[Maven Notes|JDOM1.1.2-and-Maven]]
 - [[CVS to Git|CVS-to-Git]]
 - [[Git Branches|Source-Branches-and-JDOM2]]
-
+- [[Build&Release process for JDOM|Build&Release-process-for-JDOM]]
