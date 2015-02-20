@@ -79,6 +79,8 @@ Move the old jar to the archive:
 
     git mv jdom-2.0.x.zip archive/
 
+Update downloads/index.html to point to the new version of JDOM.
+
 Remove the entire docs/apidocs folder
 
 copy/paste the build/apidocs folder to the site.
