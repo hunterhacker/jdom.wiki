@@ -3,12 +3,12 @@ This page details five things:
 0. Statement of support for Android.
 0. How to include JDOM2 in your Android project
 0. Standard JDOM functionality that is unavailable or limited on Android
-0. Standard JDOM functionality that may have suprising results on Android
+0. Standard JDOM functionality that may have surprising results on Android
 0. How the JDOM 2.x code is tested on Android
 
 # Statement of JDOM Compatibility with Android
 
-***JDOM is fully functional on Android.*** This is 'tecnhically' true. Android itself is signifcantly limited though in the following areas:
+***JDOM is fully functional on Android.*** This is 'technically' true. Android itself is significantly limited though in the following areas:
 
 - Android has no StAX API and no StAX implementation. As a result, JDOM cannot read from or write to StAX input and output streams
 - The default (ExpatParser) DOM and SAX parsers on Android have limitations in three areas: Validation; suppression of Entity Expansion; handling of the content of DocType declarations.
@@ -132,7 +132,7 @@ Now that we actually have JUnit tests running on android, we can analyze the res
 
 ## The Android XML Parsers
 
-Android ships with its own XML Parser. JDOM typically recommends using the Xerces parsers, and the JDOM tests are all written to pass when using Xerces. Android does not use the Xerces parse, and some differences are a result of that. It is thus useful to document what does not work with the Android built-in XML parser.
+Android ships with its own XML Parser. JDOM typically recommends using the Xerces parsers, and the JDOM tests are all written to pass when using Xerces. Android does not use the Xerces parser, and some differences are a result of that. It is thus useful to document what does not work with the Android built-in XML parser.
 
 ### StAX support missing
 
