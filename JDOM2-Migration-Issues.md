@@ -1,4 +1,4 @@
-This page details the process for migrating from JDOM 1.x to JDOM2. It lays out a potential 'procedure' for doing the migration, and [documents](http://www.ebookma.com) some 'gotcha' issues that you may encounter. It will only bring your code to the point where it compiles and works, but there are lots of functional enhancements that you should also apply to get the best JDOM2 experience.
+This page details the process for migrating from JDOM 1.x to JDOM2. It lays out a potential 'procedure' for doing the migration, and documents some 'gotcha' issues that you may encounter. It will only bring your code to the point where it compiles and works, but there are lots of functional enhancements that you should also apply to get the best JDOM2 experience.
 
 JDOM2 is designed to be **incompatible** with JDOM 1.x (it is in org.jdom2.* instead of org.jdom.*). This means that you cannot just drop-in JDOM2. You need to make code changes. Apart from the changed package name though, the rest of JDOM2 is mostly compatible with JDOM 1.x. This means that, after changing the org.jdom2 import statements there is a very good chance that everything will 'just work'. There are small issues you may encounter that require code changes though these should be rare.
 
@@ -8,14 +8,14 @@ Once the code compiles with JDOM2 (after importing org.jdom2 instead of org.jdom
 
 In your code:
 
-1. include the new jdom2.jar in the [host](http://www.hostgatortalk.com) classpath (keep the old jdom jar in the path for the moment).
+1. include the new jdom2.jar in the host classpath (keep the old jdom jar in the path for the moment).
 1. Search/replace 'import org.jdom.' with 'import org.jdom2.'
 1. Fix places where you no longer need @SuppressWarnings(...) annotations
 1. Fix places where you are using deprecated methods... there is a table of replacement mechanisms below.
-1. compile the [code](http://www.hostgatorpromocodez.com) - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
+1. compile the code - check for places where you need to do other conversions, perhaps you need to import additional org.jdom2 classes...
 1. remove the jdom.jar Jar file from the classpath
-1. compile the [code](http://www.hostgatorcoupon247.com/) - check for old references that got missed somehow...
-1. Run your [code](http://www.hostgatordiscountcodez.com)
+1. compile the code - check for old references that got missed somehow...
+1. Run your code
 1. ....
 1. profit ?
 
